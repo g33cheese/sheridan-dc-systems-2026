@@ -1,0 +1,238 @@
+'''
+WEEK 11 - Teaching materials
+
+Belly Rigs, Stickies, Webbing & The T-Rex Leg
+
+'''
+
+from maya import cmds
+
+import den_Utilities_v13 as denUt
+print(denUt.__file__)
+import den_BipedRigTools_v13 as denBR
+print(denBR.__file__)
+import den_AutoRigTools_v13 as denAR
+print(denAR.__file__)
+import den_SluggyRigTools_v13 as denSR
+print(denSR.__file__)
+
+
+# Don't look to have a side character 'L' or 'R' in your attribute names, ie. L_ikFk switch attr. It prevents the user from selecting both sides and activating them
+# Remember to rename your BasePiv character unique name 
+# IK/FK visibility on the same attr not on separate attrs
+
+# Skinweight Sluggy before the start of class
+
+### ------------------------------------------ SECTION 1 ------------------------------------------ ###
+
+# ----------------------------- Belly Rigs & Advanced Surface Attachment ----------------------------- #
+
+# ---------------------------------------------- Belly Rig ---------------------------------------------- #
+# The Belly Rig (Accordion Spine)
+denSR.den_makeSluggyBellyPivs( prefix='', name='Belly', jointCount=4, radius=0.2, dpTime=0.01, size=100 )
+denSR.den_makeSluggyBellyRig( prefix='', name='Belly', jointCount=4, radius=0.5, dpTime=0.01 )
+# Result: ('|BellyRig_Grp', ['BellyPelvisSpace_IN', 'BellySpine01Space_IN', 'BellySpine02Space_IN', 'BellySpine03Space_IN', 'BellySpine04Space_IN', 'BellyChestSpace_IN'], [], ['Belly01_Jnt', 'Belly02_Jnt', 'Belly03_Jnt', 'Belly04_Jnt'], [], [])
+
+# Placement Rule: The base pivots must be pushed a good distance below the actual body geometry. The belly rig does not handle S-curves well, so it is strictly for bulky herbivores that cannot bend their spines into complex S-shapes. 
+
+# Belly Rig Constraints
+cmds.parentConstraint('PelvisSpace_OUT', 'BellyPelvisSpace_IN', mo=True)
+cmds.parentConstraint('Spine01Space_OUT', 'BellySpine01Space_IN', mo=True)
+cmds.parentConstraint('Spine02Space_OUT', 'BellySpine02Space_IN', mo=True)
+cmds.parentConstraint('Spine03Space_OUT', 'BellySpine03Space_IN', mo=True)
+cmds.parentConstraint('Spine04Space_OUT', 'BellySpine04Space_IN', mo=True)
+cmds.parentConstraint('ChestSpace_OUT', 'BellyChestSpace_IN', mo=True)
+
+# Global Scale Constraint for Belly Rig
+cmds.scaleConstraint('All_Ctrl', 'BellyRig_Grp', mo=True)
+
+
+
+# --------------------------------------- Sticky Surface Attachment --------------------------------------- #
+
+# Sticky Patches (The "Tape" Method)
+# Fins creation: 
+denSR.den_makeFinPivs(side='L_', prefix='', name='FinA', jointCount=3, radius=1.0, dpTime=0.01, size=sizeY)
+denSR.den_makeFinPivs(side='L_', prefix='', name='FinB', jointCount=3, radius=1.0, dpTime=0.01, size=sizeY)
+
+denSR.den_makeFinRigFK(side='L_', prefix='', name='FinA', jointCount=3, radius=1.0, secondaryAxisOrient='zup', dpTime=0.01)
+denSR.den_makeFinRigFK(side='L_', prefix='', name='FinB', jointCount=3, radius=1.0, secondaryAxisOrient='zup', dpTime=0.01)
+denSR.den_makeFinRigFK(side='R_', prefix='', name='FinA', jointCount=3, radius=1.0, secondaryAxisOrient='zup', dpTime=0.01)
+denSR.den_makeFinRigFK(side='R_', prefix='', name='FinB', jointCount=3, radius=1.0, secondaryAxisOrient='zup', dpTime=0.01)
+
+# R-side constrained to the spine
+cmds.parentConstraint('ChestSpace_OUT', 'R_FinASpace_IN', mo=True)
+cmds.scaleConstraint('ChestSpace_OUT', 'R_FinASpace_IN', mo=True)
+cmds.parentConstraint('Spine03Space_OUT', 'R_FinBSpace_IN', mo=True)
+cmds.scaleConstraint('Spine03Space_OUT', 'R_FinBSpace_IN', mo=True)
+
+# Stick
+joints = cmds.ls('*_Jnt')
+print(joints)
+
+sticky_joints = []
+for jnt in joints:
+    if 'Fin' in jnt: 
+        print(jnt, '---- nope')
+    elif 'Fing' in jnt:
+        print(jnt, '---- nope')
+    elif 'Tail' in jnt:
+        print(jnt, '---- nope')
+    else:
+        jnt = cmds.ls(jnt)
+        print(jnt)
+        sticky_joints += jnt  # adds joints that will NOT be driven by a sticky patch
+    denUt.den_DiagPause(0.01)
+
+print(sticky_joints)    
+sticky_joints = ['Belly01_Jnt', 'Belly02_Jnt', 'Belly03_Jnt', 'Belly04_Jnt', 'Chest_Jnt', 'Head_Jnt', 'Jaw_Jnt', 'Neck01_Jnt', 'Neck02_Jnt', 'Neck03_Jnt', 'Neck04_Jnt', 'Pelvis_Jnt', 'Spine01_Jnt', 'Spine02_Jnt', 'Spine03_Jnt', 'Spine04_Jnt']
+
+# CYCLE WARNING
+# "No Paint" Rule: Sticky patches must only receive weights via the copy skin weights tool, directly from the skin patch they rest on.
+# Copy body geo skinweights to sticky geo
+finSpaceINs = ['L_FinASpace_IN', 'L_FinBSpace_IN']
+stickies = ['L_FinA_Sticky', 'L_FinB_Sticky']
+
+# Stick sticky 
+denSR.den_MakeStuck( sticky='L_FinA_Sticky', bodyGeo='Body_Geo', StickyJoints=sticky_joints, dpTime=0.01 )
+    
+# Create the sticky patch connection to the fin joints
+cmds.parent('L_FinA_StuckLoc', 'L_FinASpace_IN')
+cmds.parent('L_FinA01_Jnt', 'L_FinA01_CtrlZero', 'L_FinA_StuckLoc')
+cmds.parentConstraint('L_FinA_Stuck', 'L_FinA_StuckLoc', mo=True)
+
+# Now skin the geo to the stuck joints...
+
+
+
+# --------------------------------------- Webbing Rig --------------------------------------- #
+
+# Webbing Rigs (Box Model vs. Final)
+# L Wing creation:
+
+denSR.den_makeFinPivs(side='L_', prefix='', name='WingFingA', jointCount=3, radius=1.0, dpTime=0.01, size=sizeX)
+denSR.den_makeFinPivs(side='L_', prefix='', name='WingFingB', jointCount=3, radius=1.0, dpTime=0.01, size=sizeX)
+denSR.den_makeFinRigFK(side='L_', prefix='', name='WingFingA', jointCount=3, radius=1.0, secondaryAxisOrient='yup', dpTime=0.01)
+denSR.den_makeFinRigFK(side='L_', prefix='', name='WingFingB', jointCount=3, radius=1.0, secondaryAxisOrient='yup', dpTime=0.01)
+
+# Connect Sluggy Box Geo
+denUt.den_connectBoxGeo(['Chest_Jnt', 'Head_Jnt', 'Jaw_Jnt', 'L_FinA01_Jnt', 'L_FinA02_Jnt', 'L_FinA03_Jnt', 'L_FinB01_Jnt', 'L_FinB02_Jnt', 'L_FinB03_Jnt', 'L_WingFingA01_Jnt', 'L_WingFingA02_Jnt', 'L_WingFingA03_Jnt', 'L_WingFingB01_Jnt', 'L_WingFingB02_Jnt', 'L_WingFingB03_Jnt', ' Neck01_Jnt', ' Neck02_Jnt', ' Neck03_Jnt', ' Neck04_Jnt', ' Pelvis_Jnt', 'R_FinA01_Jnt', 'R_FinA02_Jnt', 'R_FinA03_Jnt', 'R_FinB01_Jnt', 'R_FinB02_Jnt', 'R_FinB03_Jnt', 'Spine01_Jnt', 'Spine02_Jnt', 'Spine03_Jnt', 'Spine04_Jnt', 'Tail01_Jnt', 'Tail02_Jnt', 'Tail03_Jnt', 'Tail04_Jnt', 'Tail05_Jnt', 'Tail06_Jnt', 'Tail07_Jnt', 'Tail08_Jnt'])
+
+# Connect Sluggy Proxy Geo
+denUt.den_connectProxyGeo(['Chest_Jnt', 'Head_Jnt', 'Jaw_Jnt', 'L_FinA01_Jnt', 'L_FinA02_Jnt', 'L_FinA03_Jnt', 'L_FinB01_Jnt', 'L_FinB02_Jnt', 'L_FinB03_Jnt', 'L_WingFingA01_Jnt', 'L_WingFingA02_Jnt', 'L_WingFingA03_Jnt', 'L_WingFingB01_Jnt', 'L_WingFingB02_Jnt', 'L_WingFingB03_Jnt', ' Neck01_Jnt', ' Neck02_Jnt', ' Neck03_Jnt', ' Neck04_Jnt', ' Pelvis_Jnt', 'R_FinA01_Jnt', 'R_FinA02_Jnt', 'R_FinA03_Jnt', 'R_FinB01_Jnt', 'R_FinB02_Jnt', 'R_FinB03_Jnt', 'Spine01_Jnt', 'Spine02_Jnt', 'Spine03_Jnt', 'Spine04_Jnt', 'Tail01_Jnt', 'Tail02_Jnt', 'Tail03_Jnt', 'Tail04_Jnt', 'Tail05_Jnt', 'Tail06_Jnt', 'Tail07_Jnt', 'Tail08_Jnt'])
+
+
+# Wing Finger constraints
+cmds.parentConstraint('ChestSpace_OUT', 'L_WingFingASpace_IN', mo=True)
+cmds.scaleConstraint('ChestSpace_OUT', 'L_WingFingASpace_IN', mo=True)
+cmds.parentConstraint('ChestSpace_OUT', 'L_WingFingBSpace_IN', mo=True)
+cmds.scaleConstraint('ChestSpace_OUT', 'L_WingFingBSpace_IN', mo=True) 
+
+# Web Box Connection - May not be necessary 
+denSR.den_makeWebBoxRig(side='L_', prefix='', name='Web', radius=0.3)
+
+
+# Web rig:
+denSR.den_makeWebPivs( side='L_', prefix='', name='WebA', radius=0.2, ctrlCount=3, up=[0,1,0], dpTime=0.01 )
+# A web mesh needs to be present in the scene with this name format: side+prefix+name+'_Mesh' 
+# Use the L_Web_Mesh, make a duplicate and name it 'L_wingWebA_Mesh' - It needs to be a low mesh or will take forever to create the webRig
+# Or you get an # Error: IndexError: file C:\Users/garve/OneDrive/Documents/maya/scripts\den_SluggyRigTools_v13.py line 1622: list index out of range
+denSR.den_makeWebRig3( side='L_', prefix='', name='WebA', ctrlCount=3, radius=0.3, makeJnts=True, dpTime=0.01 )
+
+# Connect the web rig to the wing fingers
+# Constrain wingWebA clusters to corresponding joints
+cmds.parentConstraint('L_WingFingA02_Jnt', 'L_WingFingB02_Jnt', 'L_wingWebA01_CtrlZero', mo=True)
+cmds.parentConstraint('L_WingFingA03_Jnt', 'L_WingFingB03_Jnt', 'L_wingWebA02_CtrlZero', mo=True)
+cmds.parentConstraint('L_WingFingA_end', 'L_WingFingB_end', 'L_wingWebA03_CtrlZero', mo=True)
+
+cmds.parentConstraint('Chest_Jnt', 'L_wingWebA_Mesh00_ClusterHandle', mo=True)
+cmds.parentConstraint('Chest_Jnt', 'L_wingWebA_Mesh04_ClusterHandle', mo=True)
+cmds.parentConstraint('Chest_Jnt', 'L_wingWebA_Mesh08_ClusterHandle', mo=True)
+
+cmds.parentConstraint('L_wingWebA03_Ctrl', 'L_wingWebA_Mesh05_ClusterHandle', mo=True)
+cmds.parentConstraint('L_wingWebA02_Ctrl', 'L_wingWebA_Mesh06_ClusterHandle', mo=True)
+cmds.parentConstraint('L_wingWebA03_Ctrl', 'L_wingWebA_Mesh07_ClusterHandle', mo=True)
+
+cmds.parentConstraint('L_WingFingA02_Jnt', 'L_wingWebA_Mesh01_ClusterHandle', mo=True)
+cmds.parentConstraint('L_WingFingA03_Jnt', 'L_wingWebA_Mesh02_ClusterHandle', mo=True)
+cmds.parentConstraint('L_WingFingA_end', 'L_wingWebA_Mesh03_ClusterHandle', mo=True)
+
+cmds.parentConstraint('L_WingFingB02_Jnt', 'L_wingWebA_Mesh09_ClusterHandle', mo=True)
+cmds.parentConstraint('L_WingFingB03_Jnt', 'L_wingWebA_Mesh10_ClusterHandle', mo=True)
+cmds.parentConstraint('L_WingFingB_end', 'L_wingWebA_Mesh11_ClusterHandle', mo=True)
+
+# Option 1 - Skin the temp proxy geo then transfer the skin weights to the render geometry
+
+# Option 2 - Sking the temp proxy geo then wrap the render geometry to it 
+
+
+
+# This week's work has a lot of manual work, it's coded but we have to do a lot of manual input construction lists and dictionaries. 
+# When we're building our capstone creatures. It would be a good idea to capture some of your build, if not all in code since you will be running Dennis code to build anyways, so that you can re-run and rebuild 
+# In case something breaks, you can quickly rebuild your setup from the captured code.
+
+
+### ------------------------------------------ SECTION 2 ------------------------------------------ ###
+
+# --------------------------- The T-Rex Leg & Double Planar IK --------------------------- #
+# The T-Rex Back Leg (The "JP2" Leg)
+# T-Rex Hind Legs - This is the Universal template for rigging the hind leags of almost any animatl with a multi-jointed, zig-zag leg structure
+denTR.den_makeTrexHindLegPivs( side='L_', prefix='', name='TrexLeg', radius=5.0, kneeDist=50.0, footUpDist=20.0, dpTime=0.01, size=100 )
+denTR.den_makeTrexHindLegRig( side='L_', prefix='', name='TrexLeg', radius=5.0, ctrlRadius=30.0, displayLocalAxis=False, dpTime=0.01 )
+
+# T-Rex Toes
+denTR.den_makeToePivs( side='L_', prefix='', name='Toe', toeList=['A','B','C','D','E'], numJnts=[3,3,3,3,3], radius=1.0, footPos=(0,0,0), toeListNameOnly=False, dpTime=0.01, size=1.1 )
+denTR.den_makeToeRig( side='L_', prefix='', name='Toe', toeList=['A','B','C','D','E'], radius=1.0, doIK=False, toeListNameOnly=False, dpTime=0.01 )
+
+# Double Planar IK (OpenMaya Vector Math)
+# Non-Planar Forgiveness (Secondary Knee Controls)
+
+
+# Component constraints
+cmds.parentConstraint('Cog_Ctrl', 'TorsoSpace_IN', mo=True)
+# Sides
+cmds.parentConstraint('PelvisSpace_OUT', 'L_TrexLegPelvisSpace_IN', mo=True)
+cmds.parentConstraint('CogSpace_OUT', 'L_TrexLegCogSpace_IN', mo=True)
+cmds.parentConstraint('AllSpace_OUT', 'L_TrexLegAllSpace_IN', mo=True)
+cmds.parentConstraint('AllSpace_OUT', 'L_ToeAllSpace_IN', mo=True)
+cmds.parentConstraint('L_AnkleSpace_OUT', 'L_ToeAnkleSpace_IN', mo=True)
+
+
+
+# Global Space
+for rig_grp in ['TorsoSpace_IN', 'L_TrexLeg_Grp', 'L_Toe_Grp']:
+	# for scale_attr in ['sx', 'sy', 'sz']:
+	cmds.scaleConstraint('All_Ctrl', rig_grp, mo=True)
+	
+
+# There might not be time to cover the T-Rex Hind Leg - In this case we will push it back to the start of next week (Week #12)
+
+# Review BIP Part 2 - Assignment Guidelines and Criteria
+
+
+
+### ------------------------------------------ SECTION 3 ------------------------------------------ ###
+
+# --------------------------- Kitbashing Front Limbs & Automated Toes --------------------------- #
+# Leave Section #3 for Next Week (Week 12)
+
+# Kitbashing Limbs (Instructor Concept) - The Crocodile/Frog 
+# Automated Toes & Dynamic Lists
+
+
+
+
+# ----------------------------------- BIP Part 2 - Assignment Guidelines ------------------------------------ #
+
+# ------------------------------ PREVIEW ------------------------------ # 
+
+# BIP Part 2 - Blocking Rig - Due: November 30th, 2026:
+    # 2A. Cut/Sushi Model
+    # 2B. Blocking Rig
+    # 2C. Test Poses on Blocking Rig
+
+# BIP Part 3 - Final Rig - Due: December 14th, 2026
+    # 3A. Final Rig Setup
+    # 3B. Test Poses on Final Rig
+    # 3C. Submission Requirements
+
