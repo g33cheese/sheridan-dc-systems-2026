@@ -16,10 +16,18 @@ print(denAR.__file__)
 import den_SluggyRigTools_v13 as denSR
 print(denSR.__file__)
 
+# New Module Introduced: T-Rex Leg Rig
+import den_TrexRigTools_v13 as denTR
+print(denTR.__file__)
 
 # Don't look to have a side character 'L' or 'R' in your attribute names, ie. L_ikFk switch attr. It prevents the user from selecting both sides and activating them
 # Remember to rename your BasePiv character unique name 
+# Remember to hold your poses for approximately 24-30 frames each
+# For Assignment BIP - Part 1 wanted to see you utilize a pivot placement method for your staging rig
+# For Assignment BIP - Part 2 & 3 tweak pivot placement method if needed for your blocking rig and final rigs
 # IK/FK visibility on the same attr not on separate attrs
+# Why or when to use a mask in ngSkinTools - When you want to limit joints. When you want to limit the influence of certain bones on specific areas of the mesh. Individual layers are cleaner and reduces exposure when mirroring.
+
 
 # Skinweight Sluggy before the start of class
 
@@ -134,7 +142,7 @@ denSR.den_makeWebBoxRig(side='L_', prefix='', name='Web', radius=0.3)
 
 # Web rig:
 denSR.den_makeWebPivs( side='L_', prefix='', name='WebA', radius=0.2, ctrlCount=3, up=[0,1,0], dpTime=0.01 )
-# A web mesh needs to be present in the scene with this name format: side+prefix+name+'_Mesh' 
+# A web mesh needs to be present in the scene with this name format: side+prefix+name+'_Mesh'
 # Use the L_Web_Mesh, make a duplicate and name it 'L_wingWebA_Mesh' - It needs to be a low mesh or will take forever to create the webRig
 # Or you get an # Error: IndexError: file C:\Users/garve/OneDrive/Documents/maya/scripts\den_SluggyRigTools_v13.py line 1622: list index out of range
 denSR.den_makeWebRig3( side='L_', prefix='', name='WebA', ctrlCount=3, radius=0.3, makeJnts=True, dpTime=0.01 )
@@ -149,7 +157,7 @@ cmds.parentConstraint('Chest_Jnt', 'L_wingWebA_Mesh00_ClusterHandle', mo=True)
 cmds.parentConstraint('Chest_Jnt', 'L_wingWebA_Mesh04_ClusterHandle', mo=True)
 cmds.parentConstraint('Chest_Jnt', 'L_wingWebA_Mesh08_ClusterHandle', mo=True)
 
-cmds.parentConstraint('L_wingWebA03_Ctrl', 'L_wingWebA_Mesh05_ClusterHandle', mo=True)
+cmds.parentConstraint('L_wingWebA01_Ctrl', 'L_wingWebA_Mesh05_ClusterHandle', mo=True)
 cmds.parentConstraint('L_wingWebA02_Ctrl', 'L_wingWebA_Mesh06_ClusterHandle', mo=True)
 cmds.parentConstraint('L_wingWebA03_Ctrl', 'L_wingWebA_Mesh07_ClusterHandle', mo=True)
 
@@ -163,7 +171,7 @@ cmds.parentConstraint('L_WingFingB_end', 'L_wingWebA_Mesh11_ClusterHandle', mo=T
 
 # Option 1 - Skin the temp proxy geo then transfer the skin weights to the render geometry
 
-# Option 2 - Sking the temp proxy geo then wrap the render geometry to it 
+# Option 2 - Skin the temp proxy geo then wrap the render geometry to it 
 
 
 
@@ -176,7 +184,7 @@ cmds.parentConstraint('L_WingFingB_end', 'L_wingWebA_Mesh11_ClusterHandle', mo=T
 
 # --------------------------- The T-Rex Leg & Double Planar IK --------------------------- #
 # The T-Rex Back Leg (The "JP2" Leg)
-# T-Rex Hind Legs - This is the Universal template for rigging the hind leags of almost any animatl with a multi-jointed, zig-zag leg structure
+# T-Rex Hind Legs - This is the Universal template for rigging the hind leags of almost any animal with a multi-jointed, zig-zag leg structure
 denTR.den_makeTrexHindLegPivs( side='L_', prefix='', name='TrexLeg', radius=5.0, kneeDist=50.0, footUpDist=20.0, dpTime=0.01, size=100 )
 denTR.den_makeTrexHindLegRig( side='L_', prefix='', name='TrexLeg', radius=5.0, ctrlRadius=30.0, displayLocalAxis=False, dpTime=0.01 )
 
@@ -226,10 +234,48 @@ for rig_grp in ['TorsoSpace_IN', 'L_TrexLeg_Grp', 'L_Toe_Grp']:
 
 # ------------------------------ PREVIEW ------------------------------ # 
 
+
 # BIP Part 2 - Blocking Rig - Due: November 30th, 2026:
-    # 2A. Cut/Sushi Model
+    # 2A. Cut/Sushi/Proxy Model
     # 2B. Blocking Rig
     # 2C. Test Poses on Blocking Rig
+
+# BIP Part 2 - Blocking Rig:
+# 2A. Box Model
+    # i. Cut/Sushi/Proxy model
+    # ii. Color wireframe on mesh
+    # iii. Name parts properly
+
+    # Submission: 
+        # i. Video file: Wireframe-on-shaded turntable playblast
+        # ii. Maya file: of proxy/sushi model
+
+# 2B. Blocking Rig
+    # i. Include Rig Pivots in file
+    # ii. Blocking Rig is built from code (connection method and further clean-up, have box geo in there as well)
+    # iii. Cut/Sushi/Proxy geo is constrained to Blocking Rig
+
+    # Submission:
+        # i. Video file: demonstrating execution of scripts to create Blocking Rig
+        # ii. Maya file: of Blocking Rig with constrained proxy geo
+        # iii. Script file: used to create Blocking Rig
+
+# 2C. Test Poses on Blocking Rig
+    # i. Start with your Atom file or Studio Library animation, load it onto your Blocking Rig
+    # ii. Update your 3 test poses to now include twists, fingers, and eyes posing to your Blocking Rig. Playblast on wireframe.
+    # iii. This will be used on your Part 3B Final Rig assignment
+
+    # Submission:
+        # i. Video file: demonstrating updated test poses on Blocking Rig
+        # ii. Maya file: of Blocking Rig with test poses
+
+# Summary - 7 Files Due - November 30th, 2026:
+# 3x video files
+# 3x Maya files
+# 1x script file
+
+
+# ------------------------------ FINAL RIG ------------------------------ # 
 
 # BIP Part 3 - Final Rig - Due: December 14th, 2026
     # 3A. Final Rig Setup
