@@ -1,0 +1,264 @@
+'''
+WEEK 12 - Teaching materials
+
+Complex Appendages, Overlapping Pivots and Feathers
+
+Reptile/Amphibian Front Arm
+Bird Torso
+Bird Wing
+
+'''
+
+from maya import mel
+from maya import cmds
+
+import den_Utilities_v13 as denUt
+print(denUt.__file__)
+import den_BipedRigTools_v13 as denBR
+print(denBR.__file__)
+import den_AutoRigTools_v13 as denAR
+print(denAR.__file__)
+import den_SluggyRigTools_v13 as denSR
+print(denSR.__file__)
+import den_TrexRigTools_v13 as denTR
+print(denTR.__file__)
+
+
+
+# Setup Studio Library
+# Global Scale attribute should not go into the negative value. Minimum value should be set at 0.01 or another small positive value to avoid flipping or collapsing the rig.
+
+bbox = denUt.den_GeoBbox()  # Based on geo selection
+print(bbox)
+sizeX = bbox[0]
+sizeY = bbox[1]
+sizeZ = bbox[2]
+
+# Creature Set up
+denBR.den_makeBasePiv(name='treeFrog', radius=1.0, dpTime=0.01, size=sizeZ)
+denBR.den_makeBaseRig(label='treeFrog', ctrlRadius=6.5)
+
+
+### ------------------------------------------ SECTION 1 ------------------------------------------ ###
+
+# ----------------------------- Tree Frog & T-Rex Toes for Frog Hands ----------------------------- #
+
+# ----------------------------------- Crocodile Front Arm ----------------------------------- #
+# For ampibians and reptiles that use their hands to walk on the ground, a standard biped arm is insufficient.
+# The Crocodile Arm module kitbashes a biped arm with a reverse-foot rig at the wrist, 
+# allowing the 'hand' to make flat ground contact like a foot.
+denAR.den_makeCrocArmPivs( side='L_', prefix='', name='Arm', radius=2.0, elbowDist=20.0, footUpDist=10.0, dpTime=0.01, size=100 )
+denAR.den_makeCrocArmRig( side='L_', prefix='', name='Arm', radius=2.0, ctrlRadius=10.0, displayLocalAxis=False )
+# Toes
+denTR.den_makeToePivs(toeList=['A','B','C','D'], numJnts=[3,3,3,3,3], radius=0.1,size=0.1)
+denTR.den_makeToeRig(toeList=['A','B','C','D'], radius=0.1)
+
+
+# ----------------------------------- Build Example ----------------------------------- #
+# Pivots
+denBR.den_makeBasePiv(name='treeFrog', radius=1.0, dpTime=0.01, size=sizeZ)  # Base 
+denAR.den_makeCrocArmPivs(radius=0.5, elbowDist=20.0, footUpDist=10.0, dpTime=0.01, size=1)  # Arm
+denTR.den_makeToePivs(toeList=['A','B','C','D'], numJnts=[3,3,3,3,3], radius=0.1,size=0.1)  # Toes
+
+# Pivot Positions
+cmds.select(cl=True)
+mel.eval('catch (`setAttr "Cog_Piv.translateZ" -0.9318081392`);')
+mel.eval('catch (`setAttr "Cog_Piv.translateY" 0.8271558984`);')
+mel.eval('catch (`setAttr "L_ToeDEnd_Piv.translateZ" 1.222706848`);')
+mel.eval('catch (`setAttr "L_ToeDEnd_Piv.translateY" 0.06017899903`);')
+mel.eval('catch (`setAttr "L_ToeDEnd_Piv.translateX" 1.383161706`);')
+mel.eval('catch (`setAttr "L_ToeD03_Piv.translateZ" 1.050087042`);')
+mel.eval('catch (`setAttr "L_ToeD03_Piv.translateY" 0.06432421691`);')
+mel.eval('catch (`setAttr "L_ToeD03_Piv.translateX" 1.280281314`);')
+mel.eval('catch (`setAttr "L_ToeD02_Piv.translateZ" 0.8857389066`);')
+mel.eval('catch (`setAttr "L_ToeD02_Piv.translateY" 0.0678772608`);')
+mel.eval('catch (`setAttr "L_ToeD02_Piv.translateX" 1.177285084`);')
+mel.eval('catch (`setAttr "L_ToeDUp_Piv.translateZ" 0.6805585217`);')
+mel.eval('catch (`setAttr "L_ToeDUp_Piv.translateY" -0.1732526003`);')
+mel.eval('catch (`setAttr "L_ToeDUp_Piv.translateX" 1.045178889`);')
+mel.eval('catch (`setAttr "L_ToeD01_Piv.translateZ" 0.6777761881`);')
+mel.eval('catch (`setAttr "L_ToeD01_Piv.translateY" 0.07202247868`);')
+mel.eval('catch (`setAttr "L_ToeD01_Piv.translateX" 1.034049555`);')
+mel.eval('catch (`setAttr "L_ToeCEnd_Piv.translateZ" 1.461907571`);')
+mel.eval('catch (`setAttr "L_ToeCEnd_Piv.translateY" 0.06280234175`);')
+mel.eval('catch (`setAttr "L_ToeCEnd_Piv.translateX" 0.7668481619`);')
+mel.eval('catch (`setAttr "L_ToeC03_Piv.translateZ" 1.262747488`);')
+mel.eval('catch (`setAttr "L_ToeC03_Piv.translateY" 0.0657413676`);')
+mel.eval('catch (`setAttr "L_ToeC03_Piv.translateX" 0.8138834975`);')
+mel.eval('catch (`setAttr "L_ToeC02_Piv.translateZ" 1.027412275`);')
+mel.eval('catch (`setAttr "L_ToeC02_Piv.translateY" 0.06966006873`);')
+mel.eval('catch (`setAttr "L_ToeC02_Piv.translateX" 0.8686555987`);')
+mel.eval('catch (`setAttr "L_ToeCUp_Piv.translateZ" 0.6879107965`);')
+mel.eval('catch (`setAttr "L_ToeCUp_Piv.translateY" -0.2`);')
+mel.eval('catch (`setAttr "L_ToeCUp_Piv.translateX" 0.9477750781`);')
+mel.eval('catch (`setAttr "L_ToeC01_Piv.translateZ" 0.6739562291`);')
+mel.eval('catch (`setAttr "L_ToeC01_Piv.translateY" 0.07259909457`);')
+mel.eval('catch (`setAttr "L_ToeC01_Piv.translateX" 0.9477750781`);')
+mel.eval('catch (`setAttr "L_ToeBEnd_Piv.translateZ" 1.078404273`);')
+mel.eval('catch (`setAttr "L_ToeBEnd_Piv.translateY" 0.06016801692`);')
+mel.eval('catch (`setAttr "L_ToeBEnd_Piv.translateX" 0.2584865462`);')
+mel.eval('catch (`setAttr "L_ToeB03_Piv.translateZ" 0.9630185528`);')
+mel.eval('catch (`setAttr "L_ToeB03_Piv.translateY" 0.06481925503`);')
+mel.eval('catch (`setAttr "L_ToeB03_Piv.translateX" 0.4325899323`);')
+mel.eval('catch (`setAttr "L_ToeB02_Piv.translateZ" 0.8393015574`);')
+mel.eval('catch (`setAttr "L_ToeB02_Piv.translateY" 0.07104763476`);')
+mel.eval('catch (`setAttr "L_ToeB02_Piv.translateX" 0.6095208928`);')
+mel.eval('catch (`setAttr "L_ToeBUp_Piv.translateZ" 0.6330400247`);')
+mel.eval('catch (`setAttr "L_ToeBUp_Piv.translateY" -0.2`);')
+mel.eval('catch (`setAttr "L_ToeBUp_Piv.translateX" 0.870479577`);')
+mel.eval('catch (`setAttr "L_ToeB01_Piv.translateZ" 0.6330400247`);')
+mel.eval('catch (`setAttr "L_ToeB01_Piv.translateY" 0.07384317526`);')
+mel.eval('catch (`setAttr "L_ToeB01_Piv.translateX" 0.870479577`);')
+mel.eval('catch (`setAttr "L_ToeAEnd_Piv.translateZ" 0.5158961432`);')
+mel.eval('catch (`setAttr "L_ToeAEnd_Piv.translateY" 0.06252952331`);')
+mel.eval('catch (`setAttr "L_ToeAEnd_Piv.translateX" 0.1040395858`);')
+mel.eval('catch (`setAttr "L_ToeA03_Piv.translateZ" 0.5341637601`);')
+mel.eval('catch (`setAttr "L_ToeA03_Piv.translateY" 0.06512105472`);')
+mel.eval('catch (`setAttr "L_ToeA03_Piv.translateX" 0.2733438976`);')
+mel.eval('catch (`setAttr "L_ToeA02_Piv.translateZ" 0.54764612`);')
+mel.eval('catch (`setAttr "L_ToeA02_Piv.translateY" 0.06812246485`);')
+mel.eval('catch (`setAttr "L_ToeA02_Piv.translateX" 0.4519415488`);')
+mel.eval('catch (`setAttr "L_ToeAUp_Piv.translateZ" 0.57483924`);')
+mel.eval('catch (`setAttr "L_ToeAUp_Piv.translateY" -0.2`);')
+mel.eval('catch (`setAttr "L_ToeAUp_Piv.translateX" 0.8308845527`);')
+mel.eval('catch (`setAttr "L_ToeA01_Piv.translateZ" 0.5764505387`);')
+mel.eval('catch (`setAttr "L_ToeA01_Piv.translateY" 0.07395792823`);')
+mel.eval('catch (`setAttr "L_ToeA01_Piv.translateX" 0.8308845527`);')
+mel.eval('catch (`setAttr "L_ArmScap02_Piv.translateZ" -0.1375255495`);')
+mel.eval('catch (`setAttr "L_ArmScap02_Piv.translateY" 1.439020982`);')
+mel.eval('catch (`setAttr "L_ArmScap02_Piv.translateX" 0.4833577043`);')
+mel.eval('catch (`setAttr "L_ArmScap01_Piv.translateZ" 0.4885798603`);')
+mel.eval('catch (`setAttr "L_ArmScap01_Piv.translateY" 1.686880031`);')
+mel.eval('catch (`setAttr "L_ArmScap01_Piv.translateX" 0.5147211213`);')
+mel.eval('catch (`setAttr "L_ArmWrist_Piv.translateZ" 0.5360916683`);')
+mel.eval('catch (`setAttr "L_ArmWrist_Piv.translateY" 0.1130705024`);')
+mel.eval('catch (`setAttr "L_ArmWrist_Piv.translateX" 0.9836342838`);')
+mel.eval('catch (`setAttr "L_ArmElbow_Piv.translateZ" 0.05187199539`);')
+mel.eval('catch (`setAttr "L_ArmElbow_Piv.translateY" 0.7168205852`);')
+mel.eval('catch (`setAttr "L_ArmElbow_Piv.translateX" 1.165330332`);')
+mel.eval('catch (`setAttr "L_ArmShld_Piv.translateZ" 0.3302359324`);')
+mel.eval('catch (`setAttr "L_ArmShld_Piv.translateY" 1.32039596`);')
+mel.eval('catch (`setAttr "L_ArmShld_Piv.translateX" 0.5920162157`);')
+mel.eval('catch (`setAttr "L_ArmClav_Piv.translateZ" 0.6824522908`);')
+mel.eval('catch (`setAttr "L_ArmClav_Piv.translateY" 1.228439909`);')
+mel.eval('catch (`setAttr "L_ArmClav_Piv.translateX" 0.07220189182`);')
+mel.eval('catch (`setAttr "L_ArmSoleRB_Piv.translateZ" -0.001244473628`);')
+mel.eval('catch (`setAttr "L_ArmSoleRB_Piv.translateX" -0.1443061805`);')
+mel.eval('catch (`setAttr "L_ArmSoleRF_Piv.translateZ" 0.001074712119`);')
+mel.eval('catch (`setAttr "L_ArmSoleRF_Piv.translateX" -0.296327642`);')
+mel.eval('catch (`setAttr "L_ArmSoleLB_Piv.translateZ" 0.0508447586`);')
+mel.eval('catch (`setAttr "L_ArmSoleLB_Piv.translateX" 0.04290412654`);')
+mel.eval('catch (`setAttr "L_ArmSoleLF_Piv.translateZ" 0.1921132209`);')
+mel.eval('catch (`setAttr "L_ArmSoleLF_Piv.translateX" 0.1010310374`);')
+mel.eval('catch (`setAttr "L_ArmToe_Piv.translateZ" 0.964987687`);')
+mel.eval('catch (`setAttr "L_ArmToe_Piv.translateX" -0.01839939479`);')
+mel.eval('catch (`setAttr "L_ArmBall_Piv.translateZ" 0.2826488515`);')
+mel.eval('catch (`setAttr "L_ArmBall_Piv.translateX" -0.01839939479`);')
+mel.eval('catch (`setAttr "L_ArmAnkle_Piv.translateZ" 0.01522823394`);')
+mel.eval('catch (`setAttr "L_ArmAnkle_Piv.translateY" 0.06648836494`);')
+mel.eval('catch (`setAttr "L_ArmAnkle_Piv.translateX" -0.01839939479`);')
+mel.eval('catch (`setAttr "L_ArmFootUp_Piv.translateZ" 10`);')
+mel.eval('catch (`setAttr "L_ArmFootUp_Piv.translateY" 10`);')
+mel.eval('catch (`setAttr "L_ArmHeel_Piv.translateZ" 0.5208634343`);')
+mel.eval('catch (`setAttr "L_ArmHeel_Piv.translateY" 0.04658213749`);')
+mel.eval('catch (`setAttr "L_ArmHeel_Piv.translateX" 1.002033679`);')
+
+# Build
+denBR.den_makeBaseRig(label='treeFrog', ctrlRadius=6.5)
+denAR.den_makeCrocArmRig(radius=2.0, ctrlRadius=1)
+denTR.den_makeToeRig(toeList=['A','B','C','D'], radius=0.1)
+
+# Constraint Setup for Crocodile Arm and Tree Frog Toes
+cmds.parentConstraint('CogSpace_OUT', 'L_ArmChest_SpaceIN', mo=True)
+cmds.scaleConstraint('AllSpace_OUT', 'L_ArmChest_SpaceIN', mo=True)
+cmds.parentConstraint('L_ArmWrist_SpaceOUT', 'L_ToeAnkleSpace_IN', mo=True)
+cmds.scaleConstraint('AllSpafce_OUT', 'L_ToeAnkleSpace_IN', mo=True)
+cmds.parentConstraint('L_ArmWrist_SpaceOUT', 'L_ToeAllSpace_IN', mo=True)
+cmds.scaleConstraint('AllSpace_OUT', 'L_ToeAllSpace_IN', mo=True)
+
+# Overlapping Pivots (The 'Locked Pivot' Quirk):
+# When building specialties limbs like the Tree Frog, students will encounter a scenario where the ankle pivot
+# and the wrist pivot occupy the exact same world space location, creating a 'locked pivot' situation.
+
+
+### ------------------------------------------ SECTION 2 ------------------------------------------ ###
+
+# ----------------------------------- The Bluebird Torso & Wings ----------------------------------- #
+
+# 1. Faking Bird Anatomy (Silhouette over Skeleton)
+# a. A real  bird's neck and skeleton are incredibly skinny and wildly curved inside their feathers.
+# b. Rigging Rule: Do not place pivots based on the underlying biological skeleton. 
+#   Pivots must be cheated and placed to maintain the outer shell and silhouette of the feathers during deformation. 
+denAR.den_makeBirdTorsoPivs( prefix='', radius=0.5, dpTime=0.01, size=10 )
+denAR.den_makeBirdTorsoRig( prefix='', radius=2.0, ctrlRadius=(2.0,3.0,2.0,1.0), displayLocalAxis=False, dpTime = 0.01 )
+
+# 2. Wing Setup
+# a. Generates a standard 3-joint wing (shoulder, elbow, wrist) with an end joint.
+denAR.den_makeBirdWingPivs( side='L_', prefix='', name='Wing', radius=2.0, elbowDist=20.0, dpTime=0.01, size=17 )
+denAR.den_makeBirdWingRig( side='L_', prefix='', name='Wing', radius=0.5, ctrlRadius=3.0, displayLocalAxis=False, twistType='none', dpTime = 0.01 )
+# b. The "Heavy Feather" Warning: 
+#   Students must not rig every individual feather with a 2-joint FK chain. 
+denAR.den_makeWingFeatherPivs( side='L_', prefix='', name='FeathLarge', radius=2.0, size=2.2, featherCount=10, dpTime=0.01 )
+denAR.den_makeWingFeatherRig( side='L_', prefix='', name='FeathLarge', radius=0.2, ctrlRadius=1, featherCount=17, bindProxy=False, dpTime=0.01 )
+#   While the code exists to do so, applying it to dozens of feathers creates an impossibly heavy rig that drops Maya's framerate to a crawl.
+#   Feathers must be driven by skinClusters.
+
+
+# ----------------------------------- Build Example ----------------------------------- #
+
+# Pivots
+denBR.den_makeBasePiv(name='blueBird', radius=1.0, dpTime=0.01, size=sizeZ)  # Base 
+denAR.den_makeBirdTorsoPivs( prefix='', radius=0.5, dpTime=0.01, size=10 )  # Bird Torso
+denAR.den_makeBirdWingPivs( side='L_', prefix='', name='Wing', radius=2.0, elbowDist=20.0, dpTime=0.01, size=17 )  # Bird Wing
+
+# Pivot Placement
+# Base COG Pivot
+mel.eval('catch (`setAttr "Cog_Piv.translateY" 5.6`);')
+# Torso Pivots
+mel.eval('catch (`setAttr "JawEnd_Piv.translateY" 10.23516464`);')
+mel.eval('catch (`setAttr "JawEnd_Piv.translateZ" 7.467781544`);')
+mel.eval('catch (`setAttr "Jaw_Piv.translateY" 9.816059113`);')
+mel.eval('catch (`setAttr "Jaw_Piv.translateZ" 5.32611227`);')
+mel.eval('catch (`setAttr "HeadEnd_Piv.translateY" 10.25408459`);')
+mel.eval('catch (`setAttr "HeadEnd_Piv.translateZ" 7.433306217`);')
+mel.eval('catch (`setAttr "Head_Piv.translateY" 10.90750885`);')
+mel.eval('catch (`setAttr "Head_Piv.translateZ" 3.27956605`);')
+mel.eval('catch (`setAttr "Neck02_Piv.translateY" 9.453967094`);')
+mel.eval('catch (`setAttr "Neck02_Piv.translateZ" 2.798005819`);')
+mel.eval('catch (`setAttr "Neck01_Piv.translateY" 7.946573734`);')
+mel.eval('catch (`setAttr "Neck01_Piv.translateZ" 1.836977482`);')
+mel.eval('catch (`setAttr "Chest_Piv.translateY" 7.334`);')
+mel.eval('catch (`setAttr "Chest_Piv.translateZ" 0.037`);')
+mel.eval('catch (`setAttr "Pelvis_Piv.translateY" 6.308990002`);')
+mel.eval('catch (`setAttr "Pelvis_Piv.translateZ" -2.527119637`);')
+mel.eval('catch (`setAttr "Tail_Piv.translateY" 4.79721117`);')
+mel.eval('catch (`setAttr "Tail_Piv.translateZ" -6.69782877`);')
+mel.eval('catch (`setAttr "TailEnd_Piv.translateY" 5.021867275`);')
+mel.eval('catch (`setAttr "TailEnd_Piv.translateZ" -13.86198807`);')
+# Wing Pivots
+mel.eval('catch (`setAttr "L_Shld_Piv.translateX" 0.7988948822`);')
+mel.eval('catch (`setAttr "L_Shld_Piv.translateY" 8.397830963`);')
+mel.eval('catch (`setAttr "L_Shld_Piv.translateZ" 2.532966614`);')
+mel.eval('catch (`setAttr "L_Elbow_Piv.translateX" 3.710149765`);')
+mel.eval('catch (`setAttr "L_Elbow_Piv.translateY" 8.434728622`);')
+mel.eval('catch (`setAttr "L_Elbow_Piv.translateZ" 2.786156654`);')
+mel.eval('catch (`setAttr "L_Wrist_Piv.translateX" 7.85489893`);')
+mel.eval('catch (`setAttr "L_Wrist_Piv.translateY" 8.888673782`);')
+mel.eval('catch (`setAttr "L_Wrist_Piv.translateZ" 4.191495419`);')
+mel.eval('catch (`setAttr "L_WristEnd_Piv.translateX" 12.82708454`);')
+mel.eval('catch (`setAttr "L_WristEnd_Piv.translateY" 8.680833817`);')
+mel.eval('catch (`setAttr "L_WristEnd_Piv.translateZ" 3.70759201`);')
+mel.eval('catch (`setAttr "L_WristEnd_Piv.scaleX" 1`);')
+mel.eval('catch (`setAttr "L_WristEnd_Piv.scaleY" 1`);')
+mel.eval('catch (`setAttr "L_WristEnd_Piv.scaleZ" 1`);')
+
+# Build - Make Rig
+denBR.den_makeBaseRig(label='blueBird', ctrlRadius=6.5)
+denAR.den_makeBirdTorsoRig( prefix='', radius=2.0, ctrlRadius=(2.0,3.0,2.0,1.0), displayLocalAxis=False, dpTime = 0.01 )
+denAR.den_makeBirdWingRig( side='L_', prefix='', name='Wing', radius=0.5, ctrlRadius=3.0, displayLocalAxis=False, twistType='none', dpTime = 0.01 )
+
+# Constraint Setup for Bird Torso and Wing
+cmds.parentConstraint('CogSpace_OUT', 'Torso_SpaceIN', mo=True)
+cmds.scaleConstraint('AllSpace_OUT', 'Torso_SpaceIN', mo=True)
+cmds.parentConstraint('ChestSpace_OUT', 'L_Chest_SpaceIN', mo=True)
+cmds.scaleConstraint('ChestSpace_OUT', 'L_Chest_SpaceIN', mo=True)
