@@ -85,6 +85,14 @@ cmds.parentConstraint('L_<node>_Stuck', 'L_<node>_StuckLoc', mo=True)
 
 # Now skin the geo to the stuck joints...
 
+Feathers = cmds.ls('L_FeatherSmall*_Mesh')
+print(Feathers)
+for Feather in Feathers:
+    Joints = ['Chest_Jnt', 'L_Shld_Jnt', 'L_Elbow_Jnt', 'L_Wrist_Jnt']
+    FeatherSkinCluster = cmds.skinCluster(Feather, Joints, toSelectedBones=True, name=f'{Feather}_SCLS')
+    print(Feather, FeatherSkinCluster)
+    cmds.copySkinWeights(ss='Body_Geo_skinCluster', ds=FeatherSkinCluster, name=f'{Feather}_SCLS')
+
 
 # ----------------------------------- Rigging Heavy Scales ("Dragonheart" Rule) ----------------------------------- #
 
