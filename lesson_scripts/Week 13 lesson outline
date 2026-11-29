@@ -1,0 +1,109 @@
+'''
+WEEK 13 - Teaching materials
+
+Feathers and Sticky Patches
+
+'''
+
+from maya import cmds
+
+import den_Utilities_v13 as denUt
+print(denUt.__file__)
+import den_BipedRigTools_v13 as denBR
+print(denBR.__file__)
+import den_AutoRigTools_v13 as denAR
+print(denAR.__file__)
+import den_SluggyRigTools_v13 as denSR
+print(denSR.__file__)
+import den_TrexRigTools_v13 as denTR
+print(denTR.__file__)
+
+
+### ------------------------------------------ SECTION 1 ------------------------------------------ ###
+
+# ----------------------------------- Feather Systems & Stickies ----------------------------------- #
+
+# i. Students must build feather cards (simple, flat polyonal grids). Don't attempt to sculpt high-resolution individual feathers. 
+# a) Crititcal Pipeline Rule: Every feather card in a specific group (ie. primary feathers) must share the same exact topology
+#   (identical edge flow, leading edge, and trailing edge).
+# b) Next semester, a custom Houdini tool will read these flat cards and procedurally replace them with high-resolution, 
+#   renderable hair-system feathers. If the topology doesn't match, the Houdini tool will fail.
+
+# ii. Large Feathers (Primary Feathers) via Stickies:
+# a) Large wing/tail feathers require the Sticky Patch method to prevent them from shearing off the body.
+# Code for the 2-joint FK feather control rig, not the flat feather card:
+denAR.den_makeWingFeatherPivs( side='L_', prefix='', name='FeathLarge', radius=2.0, size=2.2, featherCount=10, dpTime=0.01 )
+denAR.den_makeWingFeatherRig( side='L_', prefix='', name='FeathLarge', radius=0.2, ctrlRadius=1, featherCount=17, bindProxy=False, dpTime=0.01 )
+
+# b) Wildcard string search (cmds.ls('feather_large_*) to gather all primary feathers into a list.
+# Show wildcarding * vs ?
+# c) Weight Transfer Workflow: 
+#    i) Create a tiny proxy sticky patch for each feather
+#    ii) Transfer skin weights from the body to the feather cards.
+#    iii) Then transfer the weights from the sticky to the entire feather card.
+
+# iii. Medium & Small Feathers (Secondary/Tertiary):
+# a) Because small body feathers overlap tightly, bypass the sticky patch method to save pipeline time
+# b) Weight Transfer Workflow:
+#    i) Select all medium/small feathers and copy the skin weights from the body geo.
+#    ii) 'Flood Smooth': Heavily flood smooth the weights on the feathers to average out into a single, unified value.
+#       The individual feathers cards move rigidly rather than pulling aparrt like stretched rubber during extreme movements.
+
+
+# --------------------------------------- Sticky Surface Attachment --------------------------------------- #
+
+# Sticky Patches (The "Tape" Method)
+
+# Stick
+joints = cmds.ls('*_Jnt')
+print(joints)
+
+sticky_joints = []
+for jnt in joints:
+    if 'Fin' in jnt: 
+        print(jnt, '---- nope')
+    elif 'Fing' in jnt:
+        print(jnt, '---- nope')
+    elif 'Tail' in jnt:
+        print(jnt, '---- nope')
+    else:
+        jnt = cmds.ls(jnt)
+        print(jnt)
+        sticky_joints += jnt  # adds joints that will NOT be driven by a sticky patch
+    denUt.den_DiagPause(0.01)
+
+print(sticky_joints)    
+sticky_joints = []
+
+# Stick sticky 
+denSR.den_MakeStuck( sticky='L_FinA_Sticky', bodyGeo='Body_Geo', StickyJoints=sticky_joints, dpTime=0.01 )
+    
+# Create the sticky patch connection to the fin joints
+cmds.parent('L_<node>_StuckLoc', 'L_<node>Space_IN')
+cmds.parent('L_<node>01_Jnt', 'L_<node>01_CtrlZero', 'L_<node>_StuckLoc')
+cmds.parentConstraint('L_<node>_Stuck', 'L_<node>_StuckLoc', mo=True)
+
+# Now skin the geo to the stuck joints...
+
+
+# ----------------------------------- Rigging Heavy Scales ("Dragonheart" Rule) ----------------------------------- #
+
+# For creatures with large scale or armor, do not attempt to hard-weight individual scales directly to the skeleton. 
+# Doing so makes the underlying skin look like a hollow nylon stocking stretching between metal hoops. 
+
+# Cheat: Treat the body as if it has no scales at all and smooth weight the skin perfectly. 
+# The subtle stretching of the scales will be invisible in motion. 
+
+# Note: If a specific scale or armor piece must remain completely rigid, then use the Sticky Patch method.
+
+
+
+# ----------------------------------- BIP Part 3 - Assignment Guidelines ------------------------------------ #
+
+# ------------------------------ PREVIEW ------------------------------ # 
+
+# BIP Part 3 - Final Rig - Due: December 14th, 2026
+    # 3A. Final Rig Setup
+    # 3B. Test Poses on Final Rig
+    # 3C. Submission Requirements
+
