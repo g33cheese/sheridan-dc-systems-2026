@@ -172,7 +172,7 @@ denTR.den_makeToeRig(toeList=['A','B','C','D'], radius=0.1)
 cmds.parentConstraint('CogSpace_OUT', 'L_ArmChest_SpaceIN', mo=True)
 cmds.scaleConstraint('AllSpace_OUT', 'L_ArmChest_SpaceIN', mo=True)
 cmds.parentConstraint('L_ArmWrist_SpaceOUT', 'L_ToeAnkleSpace_IN', mo=True)
-cmds.scaleConstraint('AllSpafce_OUT', 'L_ToeAnkleSpace_IN', mo=True)
+cmds.scaleConstraint('AllSpace_OUT', 'L_ToeAnkleSpace_IN', mo=True)
 cmds.parentConstraint('L_ArmWrist_SpaceOUT', 'L_ToeAllSpace_IN', mo=True)
 cmds.scaleConstraint('AllSpace_OUT', 'L_ToeAllSpace_IN', mo=True)
 
@@ -248,9 +248,6 @@ mel.eval('catch (`setAttr "L_Wrist_Piv.translateZ" 4.191495419`);')
 mel.eval('catch (`setAttr "L_WristEnd_Piv.translateX" 12.82708454`);')
 mel.eval('catch (`setAttr "L_WristEnd_Piv.translateY" 8.680833817`);')
 mel.eval('catch (`setAttr "L_WristEnd_Piv.translateZ" 3.70759201`);')
-mel.eval('catch (`setAttr "L_WristEnd_Piv.scaleX" 1`);')
-mel.eval('catch (`setAttr "L_WristEnd_Piv.scaleY" 1`);')
-mel.eval('catch (`setAttr "L_WristEnd_Piv.scaleZ" 1`);')
 
 # Build - Make Rig
 denBR.den_makeBaseRig(label='blueBird', ctrlRadius=6.5)
@@ -262,3 +259,9 @@ cmds.parentConstraint('CogSpace_OUT', 'Torso_SpaceIN', mo=True)
 cmds.scaleConstraint('AllSpace_OUT', 'Torso_SpaceIN', mo=True)
 cmds.parentConstraint('ChestSpace_OUT', 'L_Chest_SpaceIN', mo=True)
 cmds.scaleConstraint('ChestSpace_OUT', 'L_Chest_SpaceIN', mo=True)
+
+
+
+
+# NOTES TO INVESTIGATE: 
+# Investigate neck control creation in the makeAnyTorso module
