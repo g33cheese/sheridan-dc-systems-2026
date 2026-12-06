@@ -58,7 +58,16 @@ denAR.den_makeWingFeatherRig( side='L_', prefix='', name='FeathLarge', radius=0.
 
 # --------------------------------------- Sticky Surface Attachment --------------------------------------- #
 
-# Sticky Patches (The "Tape" Method)
+# Sticky Patches (The "Tape" Method) - Review the Sticky attachment script and workflow we used Week #11
+# Offer a more simplified workflow that utilizes my bind_like function that will transfer skinClusters from one poly mesh to another. 
+# Copy bikeLike module from my scripts folder to USB drive > to Sheridan Q:/DC22026-2027Resources/scripts folder for students to source
+
+import bind_like as bl
+
+import bl.bindLike()
+
+
+# Dennis' Sticky Surface Attachment Workflow:
 
 # Stick
 joints = cmds.ls('*_Jnt')
@@ -118,6 +127,27 @@ for Feather in Feathers:
 # ----------------------------------- Final Rig - In-class File Prep ----------------------------------- #
 
 # Clean Hierarchy:
+# 1. Create master rig group node
+# 2. Check/Create 3 main rig groups: Pivot_Grp, Geo_Grp, Rig_Grp
+# 3. Parent the 3 main rig groups to rig_master_node
+# 4. Check/Parent the 3 geo groups (box, sushi/block, final) to the Geo_Grp
+# 5. Check/Connect the box and sushi/block geo to the the rig
+# 6. Connect visibility attributes to box/block/render geo vis
+# 7. Address individual feedback notes in class (Go around to help individual students)
+# 8. Delete any other nodes that are not part of your rig hierarchy:
+ 
+# Delete everything except for rig_master_node
+nodes_to_keep = ['rig_master_node']
+
+# Get all top-level objects in the Outliner
+all_top_nodes = cmds.ls(assemblies=True)
+
+# Filter out the objects to keep
+to_delete = [obj for obj in all_top_nodes if obj not in nodes_to_keep]
+
+if to_delete:
+    cmds.delete(to_delete)
+cmds.delete()
 
 
 # ----------------------------------- BIP Part 3 - Assignment Guidelines ------------------------------------ #
