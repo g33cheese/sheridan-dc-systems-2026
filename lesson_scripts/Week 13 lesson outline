@@ -126,6 +126,8 @@ for Feather in Feathers:
 
 # ----------------------------------- Final Rig - In-class File Prep ----------------------------------- #
 
+# Download a clean version of RollerDerby Girl to Sheridan computer
+
 # Clean Hierarchy:
 # 1. Create master rig group node
 # 2. Check/Create 3 main rig groups: Pivot_Grp, Geo_Grp, Rig_Grp
@@ -155,11 +157,13 @@ cmds.delete()
 # ------------------------------ PREVIEW ------------------------------ # 
 
 # BIP Part 3 - Final Rig - Due: December 14th, 2026
-    # 3A. Final Rig Setup - .ma file
+    # 3A. Final Rig with skinweighting - .ma file
     # 3B. Test Poses on Final Rig - separate .ma file
-    # 3C. Final Rig Build script - .py file - Python file setting up the final rig build. Hierarchy and clean-up we just worked on. Box and sushi geo connect.
+    # 3C. Playblast of Poses
+    # 3D. Final Rig Build script - .py file - Python file setting up the final rig build. Hierarchy and clean-up code we just worked on together. Box and sushi geo connected.
 
-# No screen recording as I feel this causes student confusion. 
+# No screen recording  of build as I feel this causes student confusion. 
+# No face rig
 
 
 
