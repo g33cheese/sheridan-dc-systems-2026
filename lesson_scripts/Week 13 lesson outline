@@ -19,6 +19,13 @@ import den_TrexRigTools_v13 as denTR
 print(denTR.__file__)
 
 
+# Fingers need to be posed in your test poses for your Final Rig assignment
+# Rig hierarchy - clean up, all under one rig group node
+# Box and Sushi geo need to be in the rig - progression
+# Did I ask for the box geo to be in the Blocking Rig and to be connected?
+# Master rig node. Does convention require the '_Grp'?
+# Sit down with Owen to go over feedback, leg orientation and pivots
+
 ### ------------------------------------------ SECTION 1 ------------------------------------------ ###
 
 # ----------------------------------- Feather Systems & Stickies ----------------------------------- #
@@ -31,7 +38,6 @@ print(denTR.__file__)
 
 # ii. Large Feathers (Primary Feathers) via Stickies:
 # a) Large wing/tail feathers require the Sticky Patch method to prevent them from shearing off the body.
-# Code for the 2-joint FK feather control rig, not the flat feather card:
 denAR.den_makeWingFeatherPivs( side='L_', prefix='', name='FeathLarge', radius=2.0, size=2.2, featherCount=10, dpTime=0.01 )
 denAR.den_makeWingFeatherRig( side='L_', prefix='', name='FeathLarge', radius=0.2, ctrlRadius=1, featherCount=17, bindProxy=False, dpTime=0.01 )
 
@@ -85,6 +91,8 @@ cmds.parentConstraint('L_<node>_Stuck', 'L_<node>_StuckLoc', mo=True)
 
 # Now skin the geo to the stuck joints...
 
+
+
 Feathers = cmds.ls('L_FeatherSmall*_Mesh')
 print(Feathers)
 for Feather in Feathers:
@@ -104,6 +112,12 @@ for Feather in Feathers:
 
 # Note: If a specific scale or armor piece must remain completely rigid, then use the Sticky Patch method.
 
+
+### ------------------------------------------ SECTION 2 ------------------------------------------ ###
+
+# ----------------------------------- Final Rig - In-class File Prep ----------------------------------- #
+
+# Clean Hierarchy:
 
 
 # ----------------------------------- BIP Part 3 - Assignment Guidelines ------------------------------------ #
