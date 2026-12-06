@@ -155,7 +155,12 @@ cmds.delete()
 # ------------------------------ PREVIEW ------------------------------ # 
 
 # BIP Part 3 - Final Rig - Due: December 14th, 2026
-    # 3A. Final Rig Setup
-    # 3B. Test Poses on Final Rig
-    # 3C. Submission Requirements
+    # 3A. Final Rig Setup - .ma file
+    # 3B. Test Poses on Final Rig - separate .ma file
+    # 3C. Final Rig Build script - .py file - Python file setting up the final rig build. Hierarchy and clean-up we just worked on. Box and sushi geo connect.
+
+# No screen recording as I feel this causes student confusion. 
+
+
+
 
