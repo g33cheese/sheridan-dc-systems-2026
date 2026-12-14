@@ -3,8 +3,15 @@ WEEK 14 - Teaching materials
 
 Facial Rigging 
 
-'''
+1. Dennis' Poser Rig
+    a. Poser Rig workflow: Joint skinning / Corrective sweeteners / Studio Library Poses
+    b. Dennis Full Face Rig Workflow Poser Rig > FACS poses > Transfer to Anim Rig
+    c. Expression Blend Targets - Advisable Efficient Workflow for Capstone
+2. FACS introduction
+3. Shape Editor
 
+'''
+from maya import mel
 from maya import cmds
 
 import den_Utilities_v13 as denUt
@@ -17,10 +24,442 @@ import den_SluggyRigTools_v13 as denSR
 print(denSR.__file__)
 import den_TrexRigTools_v13 as denTR
 print(denTR.__file__)
+import den_FaceRigTools_v13 as denFR
+print(denFR.__file__)
 
 
-# 
+
+# ---------------------------- The Hybrid Face Rig & FACS Implementation ---------------------------- #
 
 ### ------------------------------------------ SECTION 1 ------------------------------------------ ###
+# --------------------------- The Hybrid Concept (Poser Rig vs. Anim Rig) --------------------------- #
 
-# ----------------------------------- Facial Rig ----------------------------------- #
+# The Face Rig setup script generates two distinct rigs for the head: 
+denFR.den_makeFacePivs(side='L_', dpTime = 0.01)
+
+# Face pivot placement on RollerGirl
+# Describe how each axis is oriented to point along the musculature of the face's contour
+# Dennis has designed the controls based on the muscles of the face
+mel.eval('catch (`setAttr "L_LipTN2_Piv.rotateZ" -25`);'),
+mel.eval('catch (`setAttr "L_LipTN2_Piv.rotateY" 30`);'),
+mel.eval('catch (`setAttr "L_LipTN2_Piv.rotateX" -23`);'),
+mel.eval('catch (`setAttr "L_LipTN2_Piv.translateZ" 13.70522022`);'),
+mel.eval('catch (`setAttr "L_LipTN2_Piv.translateY" 141.7402954`);'),
+mel.eval('catch (`setAttr "L_LipTN2_Piv.translateX" 2.660680056`);'),
+mel.eval('catch (`setAttr "L_LipTN1_Piv.rotateZ" -5`);'),
+mel.eval('catch (`setAttr "L_LipTN1_Piv.rotateY" 7`);'),
+mel.eval('catch (`setAttr "L_LipTN1_Piv.rotateX" -5`);'),
+mel.eval('catch (`setAttr "L_LipTN1_Piv.translateZ" 14.43811035`);'),
+mel.eval('catch (`setAttr "L_LipTN1_Piv.translateY" 142.258316`);'),
+mel.eval('catch (`setAttr "L_LipTN1_Piv.translateX" 1.430439949`);'),
+mel.eval('catch (`setAttr "L_LipCorner1_Piv.rotateZ" 3`);'),
+mel.eval('catch (`setAttr "L_LipCorner1_Piv.rotateY" 39`);'),
+mel.eval('catch (`setAttr "L_LipCorner1_Piv.rotateX" 2`);'),
+mel.eval('catch (`setAttr "L_LipCorner1_Piv.translateZ" 12.16488934`);'),
+mel.eval('catch (`setAttr "L_LipCorner1_Piv.translateY" 140.0058746`);'),
+mel.eval('catch (`setAttr "L_LipCorner1_Piv.translateX" 2.995440006`);'),
+mel.eval('catch (`setAttr "L_LipB3_Piv.rotateZ" 17`);'),
+mel.eval('catch (`setAttr "L_LipB3_Piv.rotateY" 45`);'),
+mel.eval('catch (`setAttr "L_LipB3_Piv.rotateX" 17`);'),
+mel.eval('catch (`setAttr "L_LipB3_Piv.translateZ" 12.75245953`);'),
+mel.eval('catch (`setAttr "L_LipB3_Piv.translateY" 139.8686676`);'),
+mel.eval('catch (`setAttr "L_LipB3_Piv.translateX" 2.430389881`);'),
+mel.eval('catch (`setAttr "L_LipB2_Piv.rotateY" 33`);'),
+mel.eval('catch (`setAttr "L_LipB2_Piv.rotateX" 4`);'),
+mel.eval('catch (`setAttr "L_LipB2_Piv.translateZ" 13.52772903`);'),
+mel.eval('catch (`setAttr "L_LipB2_Piv.translateY" 139.6752625`);'),
+mel.eval('catch (`setAttr "L_LipB2_Piv.translateX" 1.78805995`);'),
+mel.eval('catch (`setAttr "L_LipB1_Piv.rotateY" 12`);'),
+mel.eval('catch (`setAttr "L_LipB1_Piv.rotateX" 2`);'),
+mel.eval('catch (`setAttr "L_LipB1_Piv.translateZ" 14.08918953`);'),
+mel.eval('catch (`setAttr "L_LipB1_Piv.translateY" 139.5314941`);'),
+mel.eval('catch (`setAttr "L_LipB1_Piv.translateX" 0.4677299857`);'),
+mel.eval('catch (`setAttr "L_LipT3_Piv.rotateZ" -12`);'),
+mel.eval('catch (`setAttr "L_LipT3_Piv.rotateY" 40`);'),
+mel.eval('catch (`setAttr "L_LipT3_Piv.rotateX" -5`);'),
+mel.eval('catch (`setAttr "L_LipT3_Piv.translateZ" 13.17251015`);'),
+mel.eval('catch (`setAttr "L_LipT3_Piv.translateY" 140.2021027`);'),
+mel.eval('catch (`setAttr "L_LipT3_Piv.translateX" 2.7707901`);'),
+mel.eval('catch (`setAttr "L_LipT2_Piv.rotateZ" -9`);'),
+mel.eval('catch (`setAttr "L_LipT2_Piv.rotateY" 26`);'),
+mel.eval('catch (`setAttr "L_LipT2_Piv.rotateX" -4`);'),
+mel.eval('catch (`setAttr "L_LipT2_Piv.translateZ" 14.01583004`);'),
+mel.eval('catch (`setAttr "L_LipT2_Piv.translateY" 140.6037598`);'),
+mel.eval('catch (`setAttr "L_LipT2_Piv.translateX" 2.068710089`);'),
+mel.eval('catch (`setAttr "L_LipT1_Piv.rotateY" 11`);'),
+mel.eval('catch (`setAttr "L_LipT1_Piv.translateZ" 14.74909019`);'),
+mel.eval('catch (`setAttr "L_LipT1_Piv.translateY" 141.0858002`);'),
+mel.eval('catch (`setAttr "L_LipT1_Piv.translateX" 0.5761700273`);'),
+mel.eval('catch (`setAttr "L_MouthT3_Piv.rotateZ" 43`);'),
+mel.eval('catch (`setAttr "L_MouthT3_Piv.rotateY" 31`);'),
+mel.eval('catch (`setAttr "L_MouthT3_Piv.rotateX" 39`);'),
+mel.eval('catch (`setAttr "L_MouthT3_Piv.translateZ" 12.710639`);'),
+mel.eval('catch (`setAttr "L_MouthT3_Piv.translateY" 140.9076538`);'),
+mel.eval('catch (`setAttr "L_MouthT3_Piv.translateX" 3.938940048`);'),
+mel.eval('catch (`setAttr "L_MouthT2_Piv.rotateZ" 49`);'),
+mel.eval('catch (`setAttr "L_MouthT2_Piv.rotateY" 16`);'),
+mel.eval('catch (`setAttr "L_MouthT2_Piv.rotateX" 27`);'),
+mel.eval('catch (`setAttr "L_MouthT2_Piv.translateZ" 13.23709011`);'),
+mel.eval('catch (`setAttr "L_MouthT2_Piv.translateY" 142.0583649`);'),
+mel.eval('catch (`setAttr "L_MouthT2_Piv.translateX" 3.513630152`);'),
+mel.eval('catch (`setAttr "L_MouthT1_Piv.rotateZ" 49`);'),
+mel.eval('catch (`setAttr "L_MouthT1_Piv.rotateY" 16`);'),
+mel.eval('catch (`setAttr "L_MouthT1_Piv.rotateX" 27`);'),
+mel.eval('catch (`setAttr "L_MouthT1_Piv.translateZ" 13.52534008`);'),
+mel.eval('catch (`setAttr "L_MouthT1_Piv.translateY" 143.1396637`);'),
+mel.eval('catch (`setAttr "L_MouthT1_Piv.translateX" 2.668770075`);'),
+mel.eval('catch (`setAttr "L_MouthCorner_Piv.rotateZ" 17`);'),
+mel.eval('catch (`setAttr "L_MouthCorner_Piv.rotateY" 46`);'),
+mel.eval('catch (`setAttr "L_MouthCorner_Piv.rotateX" 24`);'),
+mel.eval('catch (`setAttr "L_MouthCorner_Piv.translateZ" 12.15071964`);'),
+mel.eval('catch (`setAttr "L_MouthCorner_Piv.translateY" 139.8041534`);'),
+mel.eval('catch (`setAttr "L_MouthCorner_Piv.translateX" 3.851700068`);'),
+mel.eval('catch (`setAttr "L_MouthB3_Piv.rotateZ" 48`);'),
+mel.eval('catch (`setAttr "L_MouthB3_Piv.rotateY" 26`);'),
+mel.eval('catch (`setAttr "L_MouthB3_Piv.rotateX" 41`);'),
+mel.eval('catch (`setAttr "L_MouthB3_Piv.translateZ" 12.29059982`);'),
+mel.eval('catch (`setAttr "L_MouthB3_Piv.translateY" 138.978653`);'),
+mel.eval('catch (`setAttr "L_MouthB3_Piv.translateX" 2.717010021`);'),
+mel.eval('catch (`setAttr "L_MouthB2_Piv.rotateZ" 20`);'),
+mel.eval('catch (`setAttr "L_MouthB2_Piv.rotateY" 35`);'),
+mel.eval('catch (`setAttr "L_MouthB2_Piv.rotateX" 11`);'),
+mel.eval('catch (`setAttr "L_MouthB2_Piv.translateZ" 12.68225956`);'),
+mel.eval('catch (`setAttr "L_MouthB2_Piv.translateY" 138.5982361`);'),
+mel.eval('catch (`setAttr "L_MouthB2_Piv.translateX" 1.75387001`);'),
+mel.eval('catch (`setAttr "L_MouthB1_Piv.rotateZ" 4`);'),
+mel.eval('catch (`setAttr "L_MouthB1_Piv.rotateY" 13`);'),
+mel.eval('catch (`setAttr "L_MouthB1_Piv.translateZ" 13.01634026`);'),
+mel.eval('catch (`setAttr "L_MouthB1_Piv.translateY" 138.3259735`);'),
+mel.eval('catch (`setAttr "L_MouthB1_Piv.translateX" 0.4238800108`);'),
+mel.eval('catch (`setAttr "L_Nostril1_Piv.rotateZ" -54`);'),
+mel.eval('catch (`setAttr "L_Nostril1_Piv.rotateY" 46`);'),
+mel.eval('catch (`setAttr "L_Nostril1_Piv.rotateX" -53`);'),
+mel.eval('catch (`setAttr "L_Nostril1_Piv.translateZ" 14.14118481`);'),
+mel.eval('catch (`setAttr "L_Nostril1_Piv.translateY" 143.203125`);'),
+mel.eval('catch (`setAttr "L_Nostril1_Piv.translateX" 1.131754994`);'),
+mel.eval('catch (`setAttr "L_Nose3_Piv.rotateZ" -13.61189897`);'),
+mel.eval('catch (`setAttr "L_Nose3_Piv.rotateY" 26.49507662`);'),
+mel.eval('catch (`setAttr "L_Nose3_Piv.rotateX" -29.49590879`);'),
+mel.eval('catch (`setAttr "L_Nose3_Piv.translateZ" 14.45728941`);'),
+mel.eval('catch (`setAttr "L_Nose3_Piv.translateY" 143.7457794`);'),
+mel.eval('catch (`setAttr "L_Nose3_Piv.translateX" 0.6538841568`);'),
+mel.eval('catch (`setAttr "L_Nose2_Piv.rotateZ" -13.11231611`);'),
+mel.eval('catch (`setAttr "L_Nose2_Piv.rotateY" 18.81696117`);'),
+mel.eval('catch (`setAttr "L_Nose2_Piv.rotateX" -49.05458219`);'),
+mel.eval('catch (`setAttr "L_Nose2_Piv.translateZ" 13.85544368`);'),
+mel.eval('catch (`setAttr "L_Nose2_Piv.translateY" 144.4472651`);'),
+mel.eval('catch (`setAttr "L_Nose2_Piv.translateX" 0.6111017947`);'),
+mel.eval('catch (`setAttr "L_Nose1_Piv.rotateZ" -12.23577291`);'),
+mel.eval('catch (`setAttr "L_Nose1_Piv.rotateY" 18.16659635`);'),
+mel.eval('catch (`setAttr "L_Nose1_Piv.rotateX" -34.84020821`);'),
+mel.eval('catch (`setAttr "L_Nose1_Piv.translateZ" 13.08750692`);'),
+mel.eval('catch (`setAttr "L_Nose1_Piv.translateY" 145.3921062`);'),
+mel.eval('catch (`setAttr "L_Nose1_Piv.translateX" 0.4331191065`);'),
+mel.eval('catch (`setAttr "L_Cheek3_Piv.rotateZ" 57.22593802`);'),
+mel.eval('catch (`setAttr "L_Cheek3_Piv.rotateY" 69.89442738`);'),
+mel.eval('catch (`setAttr "L_Cheek3_Piv.rotateX" 62.70465801`);'),
+mel.eval('catch (`setAttr "L_Cheek3_Piv.translateZ" 6.308559895`);'),
+mel.eval('catch (`setAttr "L_Cheek3_Piv.translateY" 143.6247559`);'),
+mel.eval('catch (`setAttr "L_Cheek3_Piv.translateX" 9.586219788`);'),
+mel.eval('catch (`setAttr "L_Cheek2_Piv.rotateZ" 11.70489144`);'),
+mel.eval('catch (`setAttr "L_Cheek2_Piv.rotateY" 30.64626828`);'),
+mel.eval('catch (`setAttr "L_Cheek2_Piv.rotateX" 23.47795378`);'),
+mel.eval('catch (`setAttr "L_Cheek2_Piv.translateZ" 11.93988991`);'),
+mel.eval('catch (`setAttr "L_Cheek2_Piv.translateY" 141.8988342`);'),
+mel.eval('catch (`setAttr "L_Cheek2_Piv.translateX" 6.111320496`);'),
+mel.eval('catch (`setAttr "L_Cheek1_Piv.rotateZ" 24.27795558`);'),
+mel.eval('catch (`setAttr "L_Cheek1_Piv.rotateY" 53.95032496`);'),
+mel.eval('catch (`setAttr "L_Cheek1_Piv.rotateX" 35.37990333`);'),
+mel.eval('catch (`setAttr "L_Cheek1_Piv.translateZ" 9.617429733`);'),
+mel.eval('catch (`setAttr "L_Cheek1_Piv.translateY" 142.6101074`);'),
+mel.eval('catch (`setAttr "L_Cheek1_Piv.translateX" 8.481769562`);'),
+mel.eval('catch (`setAttr "L_CheekU5_Piv.rotateZ" 83.86311431`);'),
+mel.eval('catch (`setAttr "L_CheekU5_Piv.rotateY" 45.85464794`);'),
+mel.eval('catch (`setAttr "L_CheekU5_Piv.rotateX" 48.63668655`);'),
+mel.eval('catch (`setAttr "L_CheekU5_Piv.translateZ" 8.80008316`);'),
+mel.eval('catch (`setAttr "L_CheekU5_Piv.translateY" 147.2510834`);'),
+mel.eval('catch (`setAttr "L_CheekU5_Piv.translateX" 9.214481354`);'),
+mel.eval('catch (`setAttr "L_CheekU4_Piv.rotateZ" 24.07173608`);'),
+mel.eval('catch (`setAttr "L_CheekU4_Piv.rotateY" 39.03337336`);'),
+mel.eval('catch (`setAttr "L_CheekU4_Piv.rotateX" 0.5342618126`);'),
+mel.eval('catch (`setAttr "L_CheekU4_Piv.translateZ" 10.79909992`);'),
+mel.eval('catch (`setAttr "L_CheekU4_Piv.translateY" 145.8259583`);'),
+mel.eval('catch (`setAttr "L_CheekU4_Piv.translateX" 8.142800331`);'),
+mel.eval('catch (`setAttr "L_CheekU3_Piv.rotateZ" 2.325513043`);'),
+mel.eval('catch (`setAttr "L_CheekU3_Piv.rotateY" 17.80889458`);'),
+mel.eval('catch (`setAttr "L_CheekU3_Piv.rotateX" -18.98418134`);'),
+mel.eval('catch (`setAttr "L_CheekU3_Piv.translateZ" 11.98583984`);'),
+mel.eval('catch (`setAttr "L_CheekU3_Piv.translateY" 145.333786`);'),
+mel.eval('catch (`setAttr "L_CheekU3_Piv.translateX" 6.298152924`);'),
+mel.eval('catch (`setAttr "L_CheekU2_Piv.rotateZ" -7.356619666`);'),
+mel.eval('catch (`setAttr "L_CheekU2_Piv.rotateY" 3.936122727`);'),
+mel.eval('catch (`setAttr "L_CheekU2_Piv.rotateX" -30.26854681`);'),
+mel.eval('catch (`setAttr "L_CheekU2_Piv.translateZ" 12.4540596`);'),
+mel.eval('catch (`setAttr "L_CheekU2_Piv.translateY" 145.3900452`);'),
+mel.eval('catch (`setAttr "L_CheekU2_Piv.translateX" 4.389512539`);'),
+mel.eval('catch (`setAttr "L_CheekU1_Piv.rotateZ" -32.1361199`);'),
+mel.eval('catch (`setAttr "L_CheekU1_Piv.rotateY" -1.629652099`);'),
+mel.eval('catch (`setAttr "L_CheekU1_Piv.rotateX" -27.56190807`);'),
+mel.eval('catch (`setAttr "L_CheekU1_Piv.translateZ" 12.48792267`);'),
+mel.eval('catch (`setAttr "L_CheekU1_Piv.translateY" 145.9793243`);'),
+mel.eval('catch (`setAttr "L_CheekU1_Piv.translateX" 2.663568974`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB5_Piv.rotateZ" 54.21882302`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB5_Piv.rotateY" 45.87641041`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB5_Piv.rotateX" 21.66856937`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB5_Piv.translateZ" 9.749604225`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB5_Piv.translateY" 147.9025421`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB5_Piv.translateX" 8.268925667`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB4_Piv.rotateZ" 30.4702967`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB4_Piv.rotateY" 30.04489857`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB4_Piv.rotateX" 11.56370814`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB4_Piv.translateZ" 10.69341564`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB4_Piv.translateY" 147.1934662`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB4_Piv.translateX" 7.537465572`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB3_Piv.rotateZ" 13.62751905`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB3_Piv.rotateY" 22.06762545`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB3_Piv.rotateX" -21.24914433`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB3_Piv.translateZ" 11.47322273`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB3_Piv.translateY" 146.6561127`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB2_Piv.rotateZ" 1.990040889`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB2_Piv.rotateY" 6.468539538`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB2_Piv.rotateX" -6.030662129`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB2_Piv.translateZ" 11.81351376`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB2_Piv.translateY" 146.4831238`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB2_Piv.translateX" 4.938765049`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB1_Piv.rotateZ" -6.538118045`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB1_Piv.rotateY" -13.91460606`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB1_Piv.rotateX" 15.71283373`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB1_Piv.translateZ" 11.79495335`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB1_Piv.translateY" 146.5686493`);'),
+mel.eval('catch (`setAttr "L_EyeSocketB1_Piv.translateX" 3.750315666`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT5_Piv.rotateZ" -13.75949312`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT5_Piv.rotateY" 53.33939765`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT5_Piv.rotateX" -3.778734258`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT5_Piv.translateZ" 10.22178173`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT5_Piv.translateY" 150.3314972`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT5_Piv.translateX" 7.737365723`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT4_Piv.rotateZ" -3.104009508`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT4_Piv.rotateY" 42.40731192`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT4_Piv.rotateX" 1.709080441`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT4_Piv.translateZ" 10.87923717`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT4_Piv.translateY" 150.4125214`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT4_Piv.translateX" 7.143433571`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT3_Piv.rotateZ" 5.881917672`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT3_Piv.rotateY" 21.34208183`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT3_Piv.rotateX" 14.75521199`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT3_Piv.translateZ" 11.66088676`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT3_Piv.translateY" 150.3524323`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT3_Piv.translateX" 6.06784296`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT2_Piv.rotateZ" 26.48631494`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT2_Piv.rotateY" 12.23238256`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT2_Piv.rotateX" 22.8544103`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT2_Piv.translateZ" 12.23219204`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT2_Piv.translateY" 149.8231354`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT2_Piv.translateX" 4.436395168`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT1_Piv.rotateZ" 43`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT1_Piv.rotateY" -3`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT1_Piv.rotateX" 33`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT1_Piv.translateZ" 12.32139874`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT1_Piv.translateY" 149.1748352`);'),
+mel.eval('catch (`setAttr "L_EyeSocketT1_Piv.translateX" 3.496510744`);'),
+mel.eval('catch (`setAttr "L_Brow5_Piv.rotateZ" -69.56771897`);'),
+mel.eval('catch (`setAttr "L_Brow5_Piv.rotateY" 43.01518618`);'),
+mel.eval('catch (`setAttr "L_Brow5_Piv.rotateX" -58.28783295`);'),
+mel.eval('catch (`setAttr "L_Brow5_Piv.translateZ" 7.713780403`);'),
+mel.eval('catch (`setAttr "L_Brow5_Piv.translateY" 151.4157867`);'),
+mel.eval('catch (`setAttr "L_Brow5_Piv.translateX" 9.432351112`);'),
+mel.eval('catch (`setAttr "L_Brow4_Piv.rotateZ" -43.96592698`);'),
+mel.eval('catch (`setAttr "L_Brow4_Piv.rotateY" 58.87993823`);'),
+mel.eval('catch (`setAttr "L_Brow4_Piv.rotateX" -45.03516022`);'),
+mel.eval('catch (`setAttr "L_Brow4_Piv.translateZ" 9.44836998`);'),
+mel.eval('catch (`setAttr "L_Brow4_Piv.translateY" 152.4540863`);'),
+mel.eval('catch (`setAttr "L_Brow4_Piv.translateX" 8.826140404`);'),
+mel.eval('catch (`setAttr "L_Brow3_Piv.rotateZ" 2.692856862`);'),
+mel.eval('catch (`setAttr "L_Brow3_Piv.rotateY" 43.59143015`);'),
+mel.eval('catch (`setAttr "L_Brow3_Piv.rotateX" -6.784661792`);'),
+mel.eval('catch (`setAttr "L_Brow3_Piv.translateZ" 11.65701962`);'),
+mel.eval('catch (`setAttr "L_Brow3_Piv.translateY" 152.9992828`);'),
+mel.eval('catch (`setAttr "L_Brow3_Piv.translateX" 7.287119865`);'),
+mel.eval('catch (`setAttr "L_Brow2_Piv.rotateZ" 11.26559579`);'),
+mel.eval('catch (`setAttr "L_Brow2_Piv.rotateY" 25.19788107`);'),
+mel.eval('catch (`setAttr "L_Brow2_Piv.rotateX" -6.836345925`);'),
+mel.eval('catch (`setAttr "L_Brow2_Piv.translateZ" 13.16501045`);'),
+mel.eval('catch (`setAttr "L_Brow2_Piv.translateY" 152.6147461`);'),
+mel.eval('catch (`setAttr "L_Brow2_Piv.translateX" 5.28260994`);'),
+mel.eval('catch (`setAttr "L_Brow1_Piv.rotateZ" 11.93609964`);'),
+mel.eval('catch (`setAttr "L_Brow1_Piv.rotateY" 6.399519108`);'),
+mel.eval('catch (`setAttr "L_Brow1_Piv.rotateX" -7.222271463`);'),
+mel.eval('catch (`setAttr "L_Brow1_Piv.translateZ" 13.98398018`);'),
+mel.eval('catch (`setAttr "L_Brow1_Piv.translateY" 151.9828949`);'),
+mel.eval('catch (`setAttr "L_Brow1_Piv.translateX" 2.893865824`);'),
+mel.eval('catch (`setAttr "L_EyeCenter_Loc.translateZ" 7.65385437`);'),
+mel.eval('catch (`setAttr "L_EyeCenter_Loc.translateY" 148.4682617`);'),
+mel.eval('catch (`setAttr "L_EyeCenter_Loc.translateX" 4.541340828`);'),
+mel.eval('catch (`setAttr "L_EyeLidB5_Piv.rotateZ" 27`);'),
+mel.eval('catch (`setAttr "L_EyeLidB5_Piv.rotateY" 37`);'),
+mel.eval('catch (`setAttr "L_EyeLidB5_Piv.rotateX" 30`);'),
+mel.eval('catch (`setAttr "L_EyeLidB5_Piv.translateZ" 9.153980255`);'),
+mel.eval('catch (`setAttr "L_EyeLidB5_Piv.translateY" 149.4171753`);'),
+mel.eval('catch (`setAttr "L_EyeLidB5_Piv.translateX" 8.167603493`);'),
+mel.eval('catch (`setAttr "L_EyeLidB4_Piv.rotateZ" 48.00670064`);'),
+mel.eval('catch (`setAttr "L_EyeLidB4_Piv.rotateY" 39.50394097`);'),
+mel.eval('catch (`setAttr "L_EyeLidB4_Piv.rotateX" 55.44971529`);'),
+mel.eval('catch (`setAttr "L_EyeLidB4_Piv.translateZ" 10.44060135`);'),
+mel.eval('catch (`setAttr "L_EyeLidB4_Piv.translateY" 148.047699`);'),
+mel.eval('catch (`setAttr "L_EyeLidB4_Piv.translateX" 7.653438091`);'),
+mel.eval('catch (`setAttr "L_EyeLidB3_Piv.rotateZ" 17.49490102`);'),
+mel.eval('catch (`setAttr "L_EyeLidB3_Piv.rotateY" 22.57617728`);'),
+mel.eval('catch (`setAttr "L_EyeLidB3_Piv.rotateX" 39.69574642`);'),
+mel.eval('catch (`setAttr "L_EyeLidB3_Piv.translateZ" 11.48673916`);'),
+mel.eval('catch (`setAttr "L_EyeLidB3_Piv.translateY" 147.19133`);'),
+mel.eval('catch (`setAttr "L_EyeLidB3_Piv.translateX" 6.233429432`);'),
+mel.eval('catch (`setAttr "L_EyeLidB2_Piv.rotateZ" 0.3567648461`);'),
+mel.eval('catch (`setAttr "L_EyeLidB2_Piv.rotateY" -4.357490601`);'),
+mel.eval('catch (`setAttr "L_EyeLidB2_Piv.rotateX" 43.11635982`);'),
+mel.eval('catch (`setAttr "L_EyeLidB2_Piv.translateZ" 11.66392231`);'),
+mel.eval('catch (`setAttr "L_EyeLidB2_Piv.translateY" 146.9296112`);'),
+mel.eval('catch (`setAttr "L_EyeLidB2_Piv.translateX" 4.400849819`);'),
+mel.eval('catch (`setAttr "L_EyeLidB1_Piv.rotateZ" -7.741992616`);'),
+mel.eval('catch (`setAttr "L_EyeLidB1_Piv.rotateY" -5.112859938`);'),
+mel.eval('catch (`setAttr "L_EyeLidB1_Piv.rotateX" 29.63593581`);'),
+mel.eval('catch (`setAttr "L_EyeLidB1_Piv.translateZ" 11.47536087`);'),
+mel.eval('catch (`setAttr "L_EyeLidB1_Piv.translateY" 147.0023499`);'),
+mel.eval('catch (`setAttr "L_EyeLidB1_Piv.translateX" 3.285713911`);'),
+mel.eval('catch (`setAttr "L_EyeLidT5_Piv.rotateZ" -33.66064584`);'),
+mel.eval('catch (`setAttr "L_EyeLidT5_Piv.rotateY" 60.02181183`);'),
+mel.eval('catch (`setAttr "L_EyeLidT5_Piv.rotateX" -22.00252149`);'),
+mel.eval('catch (`setAttr "L_EyeLidT5_Piv.translateZ" 9.244542122`);'),
+mel.eval('catch (`setAttr "L_EyeLidT5_Piv.translateY" 149.656311`);'),
+mel.eval('catch (`setAttr "L_EyeLidT5_Piv.translateX" 8.087299347`);'),
+mel.eval('catch (`setAttr "L_EyeLidT4_Piv.rotateZ" -4.676814372`);'),
+mel.eval('catch (`setAttr "L_EyeLidT4_Piv.rotateY" 50.26075392`);'),
+mel.eval('catch (`setAttr "L_EyeLidT4_Piv.rotateX" -4.791736423`);'),
+mel.eval('catch (`setAttr "L_EyeLidT4_Piv.translateZ" 10.46650887`);'),
+mel.eval('catch (`setAttr "L_EyeLidT4_Piv.translateY" 149.9050446`);'),
+mel.eval('catch (`setAttr "L_EyeLidT4_Piv.translateX" 7.36260891`);'),
+mel.eval('catch (`setAttr "L_EyeLidT3_Piv.rotateZ" 4.857381011`);'),
+mel.eval('catch (`setAttr "L_EyeLidT3_Piv.rotateY" 38.74054154`);'),
+mel.eval('catch (`setAttr "L_EyeLidT3_Piv.rotateX" -15.72676077`);'),
+mel.eval('catch (`setAttr "L_EyeLidT3_Piv.translateZ" 11.55538654`);'),
+mel.eval('catch (`setAttr "L_EyeLidT3_Piv.translateY" 149.8405609`);'),
+mel.eval('catch (`setAttr "L_EyeLidT3_Piv.translateX" 5.971917152`);'),
+mel.eval('catch (`setAttr "L_EyeLidT2_Piv.rotateZ" 26`);'),
+mel.eval('catch (`setAttr "L_EyeLidT2_Piv.rotateY" -15`);'),
+mel.eval('catch (`setAttr "L_EyeLidT2_Piv.rotateX" -9`);'),
+mel.eval('catch (`setAttr "L_EyeLidT2_Piv.translateZ" 11.97840595`);'),
+mel.eval('catch (`setAttr "L_EyeLidT2_Piv.translateY" 148.9657288`);'),
+mel.eval('catch (`setAttr "L_EyeLidT2_Piv.translateX" 3.901504517`);'),
+mel.eval('catch (`setAttr "L_EyeLidT1_Piv.rotateZ" -0.9308988889`);'),
+mel.eval('catch (`setAttr "L_EyeLidT1_Piv.rotateY" 7.627340104`);'),
+mel.eval('catch (`setAttr "L_EyeLidT1_Piv.rotateX" 12.26517328`);'),
+mel.eval('catch (`setAttr "L_EyeLidT1_Piv.translateZ" 11.52714443`);'),
+mel.eval('catch (`setAttr "L_EyeLidT1_Piv.translateY" 147.1620331`);'),
+mel.eval('catch (`setAttr "L_EyeLidT1_Piv.translateX" 3.099256277`);'),
+mel.eval('catch (`setAttr "L_EyeLidT1_Piv.visibility" 1`);'),
+
+
+# 1. Poser Rig - A joint-heavy rig used strictly in the background to manipulate the face and generate a library of facial shapes
+# If you want a joint-based face rig then you can just use the Poser Rig
+# Don't worry about the 'Poser' geo squares if you plan to just use the Poser Rig
+denFR.den_makeFacePoser(side='L_', dpTime = 0.01)
+# Duplicate the L pivot group and rename side suffix = 'R_'
+# Confused how there is no C pivot/joints for the nose, lips and mouth
+denFR.den_makeFacePoser(side='R_')
+
+# 2. Anim Rig - The final, clean rig given to animator
+denFR.den_makeFaceRig(side='L_', dpTime = 0.01)
+denFR.den_makeFaceRig(side='R_')
+
+# ---------------------------------------------------------------------------------------------------------- #
+
+
+## POSER RIG - ATTACH
+# Constrain face rig to biped rig
+cmds.parentConstraint('HeadSpace_OUT', 'L_FacePoserHeadSpace_IN', mo=True)
+cmds.parentConstraint('HeadSpace_OUT', 'R_FacePoserHeadSpace_IN', mo=True)
+cmds.scaleConstraint('HeadSpace_OUT', 'L_FacePoserHeadSpace_IN', mo=True)
+cmds.scaleConstraint('HeadSpace_OUT', 'R_FacePoserHeadSpace_IN', mo=True)
+
+# Add a spaceOUT node for the Jaw_Jnt
+denUt.den_AddSpaceOUTs(Jnts=['Jaw_Jnt'])
+cmds.parentConstraint('JawSpace_OUT', 'L_FacePoserJawSpace_IN', mo=True)
+cmds.parentConstraint('JawSpace_OUT', 'R_FacePoserJawSpace_IN', mo=True)
+cmds.scaleConstraint('JawSpace_OUT', 'L_FacePoserJawSpace_IN', mo=True)
+cmds.scaleConstraint('JawSpace_OUT', 'R_FacePoserJawSpace_IN', mo=True)
+
+# ---------------------------------------------------------------------------------------------------------- #
+
+## ANIM RIG - ATTACH
+# Constrain face rig to biped rig
+cmds.parentConstraint('HeadSpace_OUT', 'L_FaceRigHeadSpace_IN', mo=True)
+cmds.parentConstraint('HeadSpace_OUT', 'R_FaceRigHeadSpace_IN', mo=True)
+cmds.scaleConstraint('HeadSpace_OUT', 'L_FaceRigHeadSpace_IN', mo=True)
+cmds.scaleConstraint('HeadSpace_OUT', 'R_FaceRigHeadSpace_IN', mo=True)
+
+# Add a spaceOUT node for the Jaw_Jnt
+denUt.den_AddSpaceOUTs(Jnts=['Jaw_Jnt'])  # Add only if not yet created for the Poser Rig
+cmds.parentConstraint('JawSpace_OUT', 'L_FaceRigJawSpace_IN', mo=True)
+cmds.parentConstraint('JawSpace_OUT', 'R_FaceRigJawSpace_IN', mo=True)
+cmds.scaleConstraint('JawSpace_OUT', 'L_FaceRigJawSpace_IN', mo=True)
+cmds.scaleConstraint('JawSpace_OUT', 'R_FaceRigJawSpace_IN', mo=True)
+
+# ---------------------------------------------------------------------------------------------------------- #
+
+# Duplicate body geo, make a face mask (delete rest of body geo)
+poser_geo = 'face_temp_Geo'
+cmds.parent(cmds.duplicate('body_Geo', name=poser_geo), world=True)
+# Skin *_FaceJnt to the duplicated facePoserBody_Geo
+cmds.skinCluster('*_FaceJnt', poser_geo, toSelectedBones=True, name='facePoserBody_Geo_SCLS')
+
+# Work on skinning on face_temp_Geo
+
+# Transfer joints from Poser Rig to Anim Rig (and vice versa)
+
+# Transferring Control: 
+# Because there is only one set of face joints driving the skin cluster, 
+# those joints must be programmatically transferred back and forth between the two systems.
+denFR.den_moveFaceJointsToAnim(side='L_', dpTime = 0.01)
+# Allows students to go back to the Poser Rig, tweak a facial shape, and push it back to the Anim Rig without breaking the scene
+denFR.den_moveFaceJointsToPoser(side='L_', dpTime = 0.01)  
+
+
+
+# Add FaceJnts to the Render Body_Geo's skinCluster
+# Utilize ngSkinweights 
+# Export face_temp_geo ng layer
+# Import face ng layer to Render Body_Geo. Utilize mask to mask out neck down.
+
+
+### ------------------------------------------ SECTION 2 ------------------------------------------ ###
+# ------------------------ FACS (Facial Action Coding System) & The Timeline ------------------------ #
+
+# Discuss FACS
+# Provide FACS sheet .md file
+# Show how students could set up a limited FACS face rig
+
+# Facial Action Coding System: imotions.com/blog/learning/research-fundamentals/facial-action-coding-system/
+
+# Dennis' face test .atom files: Q:\DC_Systems_2024-25\DEN_Projects\BIP_DEN\maya\data\JumpSuitGirl2\atom\L_faceTest_v002.atom
+# Each action unit is 10 frames apart, approx. 48 poses
+# 1. Dennis on each Action Unit adjusts the pose and adjust the skinweighting, back and forth. You could export the pose attributes to be used via Studio Library (or another Pose setting method) 
+# 2. Dennis creates Action Frames (as above) to create action library). The following script creates poses using the Poser geos:
+denFR.den_makePoserPlanesGeoLib_v02(side='L_', ActionUnits=[1,2,4], dpTime = 0.01)
+# 3. You could also duplicate the geo at each of the Action Frames to generate the FACS corrective shape targets to add to a Blendshape deformer (then hook up to an face interface).
+
+# Dennis' library of shapes (Action frames drove the Poser geos, created blend targets that drive the Anim Rig's poser geo which drives the Anim Rig control's driver poser geos)
+
+# I believe Dennis does this workflow because he wants to face controls on the Face Anim Rig to be zeroed out and have no values. 
+# He loads the poses and then the Face Anim Rig's controls is just ther for tweaking. This is my guess.
+
+
+
+denFR.den_makePlanesShapeLib_v02(side='L_', ActionFrames=[10,20,40], ActionNames=['InBrowRaise','OutBrowRaise','BrowLower'], dpTime = 0.01)
+denFR.den_makePlanesShapeLib(side='L_', ActionUnits=[1,2,4], dpTime = 0.01)
+
+### ------------------------------------------ SECTION 3 ------------------------------------------ ###
+# ------------------------------------------ Shape Editor ------------------------------------------- #
+
+# Introduce Shape Editor and recommend to employ it to generate corrective shape sweeteners
+# hook up the corrective shapes via SDK driven by the face control that was animating the base facial shape we created the corrective for
+
+
