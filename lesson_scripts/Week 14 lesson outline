@@ -10,6 +10,7 @@ Facial Rigging
 2. FACS introduction
 3. Shape Editor
 
+
 '''
 from maya import mel
 from maya import cmds
@@ -33,6 +34,14 @@ print(denFR.__file__)
 
 ### ------------------------------------------ SECTION 1 ------------------------------------------ ###
 # --------------------------- The Hybrid Concept (Poser Rig vs. Anim Rig) --------------------------- #
+'''
+Dennis Hybrid face rig has FACS blendshapes driving his joint rig. It's the opposite of standard hybrid face rigs where you have a joint based system and then corrective blendshapes on top. 
+There's a sticky mesh (lots of sticky patches that have been combined into one mesh) that all the joints ride on:
+- You need to create all of the FACS shapes first with the Poser rig
+- The prescribed workflow has the artist paint/revise skinweights and create corrective shapes on the FACS action frames (poses)
+- You need to transfer the joints over to the Face Anim rig when you are done
+- And then transfer the joints back to the Poser rig if you have changes you want to make
+'''
 
 # The Face Rig setup script generates two distinct rigs for the head: 
 denFR.den_makeFacePivs(side='L_', dpTime = 0.01)
