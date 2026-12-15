@@ -438,6 +438,60 @@ denFR.den_moveFaceJointsToPoser(side='L_', dpTime = 0.01)
 # Export face_temp_geo ng layer
 # Import face ng layer to Render Body_Geo. Utilize mask to mask out neck down.
 
+#---------------------------------------------------------------------------------------------------------------#
+Joint-based Face Rig 
+<<< Work Flow >>>
+
+# 1. Create Face Pivots
+denFR.den_makeFacePivs()
+
+# 2. Position pivots (.JSON, cmds.xform, Studio Library, pose2Shelf)
+# 3. Duplicate L-side pivot Grp and rename Grp + pivots with 'R_'
+
+# 4. Build Face Poser Rig
+denFR.den_makeFacePoser()
+denFR.den_makeFacePoser(side='R_')
+
+# 5. Rename L pivots (nose, lip1, lipTN1, mouth1) as C
+# 5B. Deleted R nearly-centre pivots (nose, lip1, lipTN1, mouth1)
+
+# 6. POSER RIG - ATTACH
+# A. Constrain face rig to biped rig
+cmds.parentConstraint('HeadSpace_OUT', 'L_FacePoserHeadSpace_IN', mo=True)
+cmds.parentConstraint('HeadSpace_OUT', 'R_FacePoserHeadSpace_IN', mo=True)
+cmds.scaleConstraint('HeadSpace_OUT', 'L_FacePoserHeadSpace_IN', mo=True)
+cmds.scaleConstraint('HeadSpace_OUT', 'R_FacePoserHeadSpace_IN', mo=True)
+
+# B. Add a spaceOUT node for the Jaw_Jnt if it does not exist
+denUt.den_AddSpaceOUTs(Jnts=['Jaw_Jnt'])
+
+# C. Constrain the Poser Rig's lower lip/mouth to the biped rig's jaw
+cmds.parentConstraint('JawSpace_OUT', 'L_FacePoserJawSpace_IN', mo=True)
+cmds.parentConstraint('JawSpace_OUT', 'R_FacePoserJawSpace_IN', mo=True)
+cmds.scaleConstraint('JawSpace_OUT', 'L_FacePoserJawSpace_IN', mo=True)
+cmds.scaleConstraint('JawSpace_OUT', 'R_FacePoserJawSpace_IN', mo=True)
+
+# 7. Rename the Poser Rig's controls (suggestion)
+controls = ['L_Brow1']
+for control in controls:
+    cmds.rename(f'{control}_Poser', f'{control}_Poser_Ctrl')
+
+# 8. Create a face_temp_Geo 
+# A. Duplicate body geo
+# B. Delete all non-face geo
+
+# 9. Create a skincluster (face_temp_Geo + Poser Face Joints)
+* I added the Head_Jnt and Jaw_Jnt from the body rig to the face_temp_Geo skincluster as well. 
+
+# 10. Skinweighting (ngSkinTools advised)
+* Face skinweights layer example: 
+Q:\DC_Systems2_2026-27\week 14 - Facial Rigging\face_ng_layerSetup.json
+
+# 11. Export ng face .json
+# 12. Add Poser Face Joints to Body skinCluster
+# 13. Import face_temp_Geo.json (ng layer) to the body
+# 14. (In Skin Tools) Face ng layer mask, paint out influence head down
+
 
 ### ------------------------------------------ SECTION 2 ------------------------------------------ ###
 # ------------------------ FACS (Facial Action Coding System) & The Timeline ------------------------ #
@@ -471,4 +525,5 @@ denFR.den_makePlanesShapeLib(side='L_', ActionUnits=[1,2,4], dpTime = 0.01)
 # Introduce Shape Editor and recommend to employ it to generate corrective shape sweeteners
 # hook up the corrective shapes via SDK driven by the face control that was animating the base facial shape we created the corrective for
 
+# Demoed the Deformer Paint Blendweights tool
 
